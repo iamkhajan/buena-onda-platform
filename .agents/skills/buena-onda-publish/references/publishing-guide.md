@@ -24,17 +24,21 @@ Standardizes copy, technical specs, `publish-pack.json`, and safe human-reviewed
 Save at `buena-onda-videos/topics/<slug>/publish-pack.json` (plus a readable copy in `publish-pack.md`). Generate a starter file with:
 
 ```bash
-node .agents/skills/buena-onda-production/scripts/check-publish-pack.mjs --init <slug> "<Topic Title>"
+node .agents/skills/buena-onda-publish/scripts/check-publish-pack.mjs --init <slug> "<Topic Title>"
 ```
 
 All paths (`videoPath`, `thumbnailPath`, `coverPath`) may be relative to the repo root (`buena-onda-videos/...`), relative to `buena-onda-videos/`, or relative to the pack directory.
+
+**Single vs. Multi-Clip Releases:**
+- Use `youtubeShort` and `instagramReel` (single objects) for 1-clip releases.
+- Use `youtubeShorts` and `instagramReels` (arrays of objects, with optional `"id": "short-1"` label) when releasing 2–3 Shorts/Reels from one Long-Form episode. Both schemas are validated cleanly by `check-publish-pack.mjs`.
 
 ```json
 {
   "slug": "hindi-spanish-1",
   "topicTitle": "Lo que ha de pasar, pasará (Murphy's Law in Hindi & Spanish)",
   "language": "es",
-  "status": "ready-for-review",
+  "status": "ready_to_publish",
   "youtubeShort": {
     "title": "¿Cómo se dice 'Murphy's Law' en español e hindi? #Shorts",
     "description": "Khajan y el Maestro Jorge comparan dos frases famosas: 'Lo que ha de pasar, pasará' y su versión en hindi.\n\n¡Cuéntanos tu versión en los comentarios!\n\n#AprendeEspañol #SpanishLearning #HindiSpanish #BuenaOnda #Shorts",
@@ -76,7 +80,7 @@ All paths (`videoPath`, `thumbnailPath`, `coverPath`) may be relative to the rep
 Validate before uploading:
 
 ```bash
-node .agents/skills/buena-onda-production/scripts/check-publish-pack.mjs \
+node .agents/skills/buena-onda-publish/scripts/check-publish-pack.mjs \
   "buena-onda-videos/topics/<slug>/publish-pack.json"
 ```
 

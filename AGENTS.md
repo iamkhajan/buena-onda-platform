@@ -11,10 +11,10 @@ Conversational Spanish-learning & cross-cultural content workspace (**Khajan Pan
 ## 5-Step Content Workflow
 
 1. **Research** (`buena-onda-research`) — 3 parallel scouts → `research/<slug>.md` + update `research/tracker.md`.
-2. **Packaging** *(planned)* — lock core angle, title, thumbnail concept, and 3s hook before scripting.
-3. **Script** *(planned)* — bilingual script, pauses & visual cues in `buena-onda-videos/topics/<slug>/workflow.md`.
+2. **Packaging** (`buena-onda-packaging`) — lock core angle, title, thumbnail concept, and 3s hook in `packaging/<slug>.md` + update `research/tracker.md`.
+3. **Script** (`buena-onda-script`) — bilingual speaker script, pauses, two-person recording guide & B-roll plan in `buena-onda-videos/topics/<slug>/` + update `research/tracker.md`.
 4. **Edit & Thumbnails** (`buena-onda-video-editor`, `canva-thumbnail-maker` / Remotion `<Still>`).
-5. **Publish** *(currently in `buena-onda-production`, to be split into `buena-onda-publish`)* — validate exports & publish pack, upload to YouTube & Instagram.
+5. **Publish** (`buena-onda-publish`) — validate exports & publish pack, upload Draft/Unlisted to YouTube & Instagram, and promote to `brand/channel-context.md` once live.
 
 ## Hard Rules
 

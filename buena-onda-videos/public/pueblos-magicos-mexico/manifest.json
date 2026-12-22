@@ -1,0 +1,52 @@
+{
+  "slug": "pueblos-magicos-mexico",
+  "title": "Pueblos Mágicos en Navidad: México vs. Bharat",
+  "speakers": {
+    "teacher": "Maestro Jorge Ambriz",
+    "learner": "Khajan Pandey"
+  },
+  "targetDurationSec": 285,
+  "subtitleLanguages": ["es", "en"],
+  "status": "draft",
+  "rawFootageTarget": "public/pueblos-magicos-mexico/clean-conversation.mp4",
+  "palette": {
+    "backdrop": "#0D121A",
+    "primaryAccent": "#1F9D8B",
+    "secondaryAccent": "#E07A3D",
+    "goldAccent": "#E6A82E",
+    "secondaryText": "#F6D794"
+  },
+  "thumbnails": [],
+  "references": [
+    {
+      "path": "public/pueblos-magicos-mexico/references/01-hook-cdmx-zero.jpg",
+      "beat": "Cold Open / Hook",
+      "description": "Glowing colonial Mexican mountain village perched on misty pine hills at twilight with marigold string lights."
+    },
+    {
+      "path": "public/pueblos-magicos-mexico/references/02-mexico-map-pueblear.jpg",
+      "beat": "Bloque 1 — 177 Pueblos Mágicos & CDMX = 0",
+      "description": "Dark-slate editorial map of Mexico with teal/terracotta highlands, marigold stars, and a hollow glowing ring over CDMX."
+    },
+    {
+      "path": "public/pueblos-magicos-mexico/references/03-tlalpujahua-esferas.jpg",
+      "beat": "Bloque 2 — Tlalpujahua (Esferas)",
+      "description": "Cozy artisan glass-blowing workshop filled with luminous hand-blown marigold, terracotta, and jade teal Christmas ornaments."
+    },
+    {
+      "path": "public/pueblos-magicos-mexico/references/04-atlixco-lights.jpg",
+      "beat": "Bloque 2 — Atlixco (Villa Iluminada)",
+      "description": "Illuminated hillside Mexican plaza with golden light arches, papel picado, and a snow-dusted volcano silhouette."
+    },
+    {
+      "path": "public/pueblos-magicos-mexico/references/05-winter-cobblestones.jpg",
+      "beat": "Bloque 3 — First-Timer Winter Tips",
+      "description": "Misty colonial cobblestone alley at cold dusk with glowing amber lanterns and a steaming clay mug of ponche navideño."
+    },
+    {
+      "path": "public/pueblos-magicos-mexico/references/06-bharat-nainital-mukteshwar.jpg",
+      "beat": "Bloque 4 — Bharat Twist (Nainital & Mukteshwar)",
+      "description": "Serene Kumaon twilight scene with emerald mountain lake, golden cottage lights, pine hills, cliffside stone temple, and snowy Himalayan peaks."
+    }
+  ]
+}

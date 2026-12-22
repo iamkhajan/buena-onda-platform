@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 /**
  * Validate or scaffold a Buena Onda topic publish pack (`publish-pack.json`).
+ * Supports single entries (`youtubeShort`, `instagramReel`) AND multi-clip arrays
+ * (`youtubeShorts: [...]`, `instagramReels: [...]`), plus `youtubeLong`.
  *
  * Usage:
  *   Validate: node check-publish-pack.mjs <path-to-publish-pack.json>
@@ -12,7 +14,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-// .agents/skills/buena-onda-production/scripts -> repo root is 4 levels up
+// .agents/skills/buena-onda-publish/scripts -> repo root is 4 levels up
 const repoRoot = path.resolve(__dirname, "..", "..", "..", "..");
 const studioRoot = path.join(repoRoot, "buena-onda-videos");
 
@@ -137,7 +139,7 @@ function initPack(args) {
   const starterMd = `# Publish Pack · ${title} (\`${slug}\`)
 
 **Status:** draft  
-**JSON Payload:** \`publish-pack.json\`
+**JSON Payload:** \`publish-pack.json\` *(supports \`youtubeShort\` / \`instagramReel\` or arrays \`youtubeShorts\` / \`instagramReels\`)*
 
 ---
 
@@ -167,7 +169,7 @@ ${starterJson.youtubeLong.description}
 
 ## Instagram Reel (\`9:16\`)
 - **Video:** \`buena-onda-videos/out/${slug}/${slug}-short-9x16.mp4\`
-- **Cover (` + "`1080x1920`" + `, ` + "`1:1`" + ` center safe zone):** \`buena-onda-videos/topics/${slug}/thumbnails/cover-reel-9x16.png\`
+- **Cover (\`1080x1920\`, \`1:1\` center safe zone):** \`buena-onda-videos/topics/${slug}/thumbnails/cover-reel-9x16.png\`
 - **Visibility:** \`draft\` · **Share to Feed:** \`true\`
 - **Caption + Hashtags:**
 \`\`\`text
@@ -212,6 +214,126 @@ function validatePack(inputPath) {
     failCount += 1;
   };
 
+  function validateYoutubeEntry(entry, label, isLong) {
+    console.log(`\n-- ${label} --`);
+    if (!entry || typeof entry !== "object") {
+      fail(`${label} must be an object`);
+      return;
+    }
+
+    if (!entry.title || typeof entry.title !== "string" || entry.title.trim().length === 0) {
+      fail(`${label}.title is required`);
+    } else if (entry.title.length > MAX_YT_TITLE) {
+      fail(`${label}.title is ${entry.title.length} chars (max ${MAX_YT_TITLE})`);
+    } else {
+      pass(`${label}.title length: ${entry.title.length}/${MAX_YT_TITLE}`);
+    }
+
+    if (typeof entry.description !== "string" || entry.description.trim().length === 0) {
+      fail(`${label}.description is required`);
+    } else if (entry.description.length > MAX_YT_DESC) {
+      fail(`${label}.description is ${entry.description.length} chars (max ${MAX_YT_DESC})`);
+    } else {
+      pass(`${label}.description length: ${entry.description.length}/${MAX_YT_DESC}`);
+    }
+
+    const ytTags = countHashtags(entry.description, entry.hashtags);
+    if (ytTags > WARN_YT_HASHTAGS) {
+      warn(`${label} has ${ytTags} hashtags (recommended <= ${WARN_YT_HASHTAGS})`);
+    } else {
+      pass(`${label} hashtag count: ${ytTags}`);
+    }
+
+    if (!entry.videoPath) {
+      fail(`${label}.videoPath is required`);
+    } else {
+      const resolvedVideo = resolveAsset(entry.videoPath, packDir);
+      if (!resolvedVideo) {
+        fail(`${label}.videoPath does not exist: ${entry.videoPath}`);
+      } else {
+        pass(`${label}.videoPath found: ${resolvedVideo}`);
+      }
+    }
+
+    if (entry.thumbnailPath) {
+      const resolvedThumb = resolveAsset(entry.thumbnailPath, packDir);
+      if (!resolvedThumb) {
+        fail(`${label}.thumbnailPath does not exist: ${entry.thumbnailPath}`);
+      } else {
+        const sizeBytes = fs.statSync(resolvedThumb).size;
+        const sizeMb = (sizeBytes / (1024 * 1024)).toFixed(2);
+        if (sizeBytes >= MAX_YT_THUMB_BYTES) {
+          fail(`${label}.thumbnailPath is ${sizeMb} MB (YouTube max is < 2 MB)`);
+        } else {
+          pass(`${label}.thumbnailPath found (${sizeMb} MB): ${resolvedThumb}`);
+        }
+      }
+    } else if (isLong) {
+      warn(`${label}.thumbnailPath is empty (custom 1280x720 thumbnail recommended)`);
+    } else {
+      pass(`${label}.thumbnailPath omitted (frame selected in Studio/mobile)`);
+    }
+  }
+
+  function validateInstagramEntry(entry, label) {
+    console.log(`\n-- ${label} --`);
+    if (!entry || typeof entry !== "object") {
+      fail(`${label} must be an object`);
+      return;
+    }
+
+    if (typeof entry.caption !== "string" || entry.caption.trim().length === 0) {
+      fail(`${label}.caption is required`);
+    } else {
+      const hashSuffix = Array.isArray(entry.hashtags) ? ` ${entry.hashtags.join(" ")}` : "";
+      const fullLen = entry.caption.length + hashSuffix.length;
+      if (fullLen > MAX_IG_CAPTION) {
+        fail(`${label} caption (+ hashtags) is ${fullLen} chars (max ${MAX_IG_CAPTION})`);
+      } else {
+        pass(`${label} caption length: ${fullLen}/${MAX_IG_CAPTION}`);
+      }
+
+      const firstLine = entry.caption.split("\n")[0] || "";
+      if (firstLine.length > WARN_IG_HOOK) {
+        warn(
+          `${label} first-line hook is ${firstLine.length} chars (keep <= ${WARN_IG_HOOK} before '...more')`,
+        );
+      } else {
+        pass(`${label} first-line hook: ${firstLine.length}/${WARN_IG_HOOK}`);
+      }
+    }
+
+    const igTags = countHashtags(entry.caption, entry.hashtags);
+    if (igTags > WARN_IG_HASHTAGS) {
+      warn(`${label} has ${igTags} hashtags (recommended <= ${WARN_IG_HASHTAGS})`);
+    } else {
+      pass(`${label} hashtag count: ${igTags}`);
+    }
+
+    if (!entry.videoPath) {
+      fail(`${label}.videoPath is required`);
+    } else {
+      const resolvedVideo = resolveAsset(entry.videoPath, packDir);
+      if (!resolvedVideo) {
+        fail(`${label}.videoPath does not exist: ${entry.videoPath}`);
+      } else {
+        pass(`${label}.videoPath found: ${resolvedVideo}`);
+      }
+    }
+
+    const cover = entry.coverPath || entry.thumbnailPath;
+    if (!cover) {
+      warn(`${label}.coverPath is empty (1080x1920 cover recommended for clean grid crop)`);
+    } else {
+      const resolvedCover = resolveAsset(cover, packDir);
+      if (!resolvedCover) {
+        fail(`${label}.coverPath does not exist: ${cover}`);
+      } else {
+        pass(`${label}.coverPath found: ${resolvedCover}`);
+      }
+    }
+  }
+
   console.log(`=== Validating Publish Pack: ${fullPath} ===\n`);
 
   if (!data.slug || typeof data.slug !== "string") {
@@ -226,126 +348,44 @@ function validatePack(inputPath) {
     pass(`topicTitle: ${data.topicTitle}`);
   }
 
-  const platforms = ["youtubeShort", "youtubeLong", "instagramReel"].filter(
-    (key) => data[key] && typeof data[key] === "object",
-  );
-  if (platforms.length === 0) {
-    fail("At least one platform entry is required (youtubeShort, youtubeLong, or instagramReel)");
+  const hasYtShort = data.youtubeShort && typeof data.youtubeShort === "object";
+  const hasYtShorts = Array.isArray(data.youtubeShorts) && data.youtubeShorts.length > 0;
+  const hasYtLong = data.youtubeLong && typeof data.youtubeLong === "object";
+  const hasIgReel = data.instagramReel && typeof data.instagramReel === "object";
+  const hasIgReels = Array.isArray(data.instagramReels) && data.instagramReels.length > 0;
+
+  if (!hasYtShort && !hasYtShorts && !hasYtLong && !hasIgReel && !hasIgReels) {
+    fail(
+      "At least one platform entry is required (youtubeShort, youtubeShorts, youtubeLong, instagramReel, or instagramReels)",
+    );
   }
 
-  for (const key of ["youtubeShort", "youtubeLong"]) {
-    const entry = data[key];
-    if (!entry) continue;
-    console.log(`\n-- ${key} --`);
-
-    if (!entry.title || typeof entry.title !== "string" || entry.title.trim().length === 0) {
-      fail(`${key}.title is required`);
-    } else if (entry.title.length > MAX_YT_TITLE) {
-      fail(`${key}.title is ${entry.title.length} chars (max ${MAX_YT_TITLE})`);
-    } else {
-      pass(`${key}.title length: ${entry.title.length}/${MAX_YT_TITLE}`);
-    }
-
-    if (typeof entry.description !== "string" || entry.description.trim().length === 0) {
-      fail(`${key}.description is required`);
-    } else if (entry.description.length > MAX_YT_DESC) {
-      fail(`${key}.description is ${entry.description.length} chars (max ${MAX_YT_DESC})`);
-    } else {
-      pass(`${key}.description length: ${entry.description.length}/${MAX_YT_DESC}`);
-    }
-
-    const ytTags = countHashtags(entry.description, entry.hashtags);
-    if (ytTags > WARN_YT_HASHTAGS) {
-      warn(`${key} has ${ytTags} hashtags (recommended <= ${WARN_YT_HASHTAGS})`);
-    } else {
-      pass(`${key} hashtag count: ${ytTags}`);
-    }
-
-    if (!entry.videoPath) {
-      fail(`${key}.videoPath is required`);
-    } else {
-      const resolvedVideo = resolveAsset(entry.videoPath, packDir);
-      if (!resolvedVideo) {
-        fail(`${key}.videoPath does not exist: ${entry.videoPath}`);
-      } else {
-        pass(`${key}.videoPath found: ${resolvedVideo}`);
-      }
-    }
-
-    if (entry.thumbnailPath) {
-      const resolvedThumb = resolveAsset(entry.thumbnailPath, packDir);
-      if (!resolvedThumb) {
-        fail(`${key}.thumbnailPath does not exist: ${entry.thumbnailPath}`);
-      } else {
-        const sizeBytes = fs.statSync(resolvedThumb).size;
-        const sizeMb = (sizeBytes / (1024 * 1024)).toFixed(2);
-        if (sizeBytes >= MAX_YT_THUMB_BYTES) {
-          fail(`${key}.thumbnailPath is ${sizeMb} MB (YouTube max is < 2 MB)`);
-        } else {
-          pass(`${key}.thumbnailPath found (${sizeMb} MB): ${resolvedThumb}`);
-        }
-      }
-    } else if (key === "youtubeLong") {
-      warn("youtubeLong.thumbnailPath is empty (custom 1280x720 thumbnail recommended)");
-    } else {
-      pass("youtubeShort.thumbnailPath omitted (frame selected in Studio/mobile)");
-    }
+  if (hasYtShort) {
+    validateYoutubeEntry(data.youtubeShort, "youtubeShort", false);
   }
-
-  if (data.instagramReel) {
-    const entry = data.instagramReel;
-    console.log("\n-- instagramReel --");
-
-    if (typeof entry.caption !== "string" || entry.caption.trim().length === 0) {
-      fail("instagramReel.caption is required");
-    } else {
-      const hashSuffix = Array.isArray(entry.hashtags) ? ` ${entry.hashtags.join(" ")}` : "";
-      const fullLen = entry.caption.length + hashSuffix.length;
-      if (fullLen > MAX_IG_CAPTION) {
-        fail(`instagramReel caption (+ hashtags) is ${fullLen} chars (max ${MAX_IG_CAPTION})`);
-      } else {
-        pass(`instagramReel caption length: ${fullLen}/${MAX_IG_CAPTION}`);
-      }
-
-      const firstLine = entry.caption.split("\n")[0] || "";
-      if (firstLine.length > WARN_IG_HOOK) {
-        warn(
-          `instagramReel first-line hook is ${firstLine.length} chars (keep <= ${WARN_IG_HOOK} before '...more')`,
-        );
-      } else {
-        pass(`instagramReel first-line hook: ${firstLine.length}/${WARN_IG_HOOK}`);
-      }
+  if (Array.isArray(data.youtubeShorts)) {
+    if (data.youtubeShorts.length === 0) {
+      warn("youtubeShorts array is empty");
     }
-
-    const igTags = countHashtags(entry.caption, entry.hashtags);
-    if (igTags > WARN_IG_HASHTAGS) {
-      warn(`instagramReel has ${igTags} hashtags (recommended <= ${WARN_IG_HASHTAGS})`);
-    } else {
-      pass(`instagramReel hashtag count: ${igTags}`);
+    data.youtubeShorts.forEach((item, idx) => {
+      const tag = item && item.id ? `youtubeShorts[${idx}:${item.id}]` : `youtubeShorts[${idx}]`;
+      validateYoutubeEntry(item, tag, false);
+    });
+  }
+  if (hasYtLong) {
+    validateYoutubeEntry(data.youtubeLong, "youtubeLong", true);
+  }
+  if (hasIgReel) {
+    validateInstagramEntry(data.instagramReel, "instagramReel");
+  }
+  if (Array.isArray(data.instagramReels)) {
+    if (data.instagramReels.length === 0) {
+      warn("instagramReels array is empty");
     }
-
-    if (!entry.videoPath) {
-      fail("instagramReel.videoPath is required");
-    } else {
-      const resolvedVideo = resolveAsset(entry.videoPath, packDir);
-      if (!resolvedVideo) {
-        fail(`instagramReel.videoPath does not exist: ${entry.videoPath}`);
-      } else {
-        pass(`instagramReel.videoPath found: ${resolvedVideo}`);
-      }
-    }
-
-    const cover = entry.coverPath || entry.thumbnailPath;
-    if (!cover) {
-      warn("instagramReel.coverPath is empty (1080x1920 cover recommended for clean grid crop)");
-    } else {
-      const resolvedCover = resolveAsset(cover, packDir);
-      if (!resolvedCover) {
-        fail(`instagramReel.coverPath does not exist: ${cover}`);
-      } else {
-        pass(`instagramReel.coverPath found: ${resolvedCover}`);
-      }
-    }
+    data.instagramReels.forEach((item, idx) => {
+      const tag = item && item.id ? `instagramReels[${idx}:${item.id}]` : `instagramReels[${idx}]`;
+      validateInstagramEntry(item, tag);
+    });
   }
 
   console.log(`\nSummary: ${failCount} FAIL, ${warnCount} WARN`);

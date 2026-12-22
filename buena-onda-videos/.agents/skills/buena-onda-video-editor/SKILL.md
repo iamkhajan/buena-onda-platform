@@ -10,14 +10,34 @@ description: >-
 
 # Buena Onda Video Editor Workflow
 
-Follow this runbook whenever a new raw Spanish-learning conversation video is provided for YouTube long-form and/or YouTube Shorts editing. Also consult the installed `remotion-best-practices` and `remotion-interactivity` skills for Remotion API rules.
+Follow this runbook whenever a new raw Spanish-learning conversation video is provided for YouTube long-form, YouTube Shorts, and/or Instagram Reels editing plus thumbnail creation. Also consult the installed `remotion-best-practices` and `remotion-interactivity` skills for Remotion API rules.
+
+## Inputs, Preconditions & Already-Done Guard
+
+- **Inputs:**
+  - **`<slug>`** *(required)* — topic slug matching `buena-onda-videos/public/<slug>/`.
+  - **Source footage** *(required)* — raw or pre-cleaned `.mp4` in `buena-onda-videos/public/<slug>/` (never overwrite the original recording).
+  - **Upstream docs (read first):** `buena-onda-videos/topics/<slug>/workflow.md` (script + Edit & Animation Plan + B-roll list), `packaging/<slug>.md` (locked titles, hooks, thumbnail concept), and `brand/channel-context.md`.
+  - **Optional flags:** sub-stage (`edit` | `render` | `thumbnails`) or `--force` to redo existing outputs.
+- **Step 0 Guard:**
+  1. **Require footage:** If no source `.mp4` exists in `buena-onda-videos/public/<slug>/`, **stop** and ask the user for the recording (only thumbnails may be drafted early if requested).
+  2. **Already-Done Guard:** Check for non-placeholder `src/topics/<slug>/compositions.tsx`, rendered `out/<slug>/*.mp4`, and `topics/<slug>/thumbnails/*`. Skip already-completed sub-stages and report what exists unless `--force` or the user explicitly asks to redo them.
+  3. **Update tracker:** Update the `<slug>` row in `research/tracker.md` (and frontmatter in `packaging/<slug>.md` / `research/<slug>.md` if present) to `status: editing`. Never add un-published topics to `brand/channel-context.md`.
+
+### Tool Matrix (Use the Right Tool per Job)
+
+| Tool | Role in Step 4 |
+| :--- | :--- |
+| **FFmpeg** | Raw inspection (`inspect-video.sh`), `silencedetect`, non-destructive filler/silence cleaning (`edl.json` + `build_clean_video.py`), matched `xfade` + `acrossfade` dead-air tightening (`0ms` A/V drift), ambient audio bed (`ambient-bed.mp3`), and extracting clean speaker stills for thumbnails. |
+| **Remotion** | Branded `16:9` & `9:16` compositions, J-Cut Noir Opening, Brand Intro Plug-In (`public/brand/Introduction-long.mp4` / `Introduction-shorts.mp4`), `<TransitionSeries>` dissolves, Ken Burns B-roll cutaways, `50/50` split-screen Shorts with progress trackers, kinetic callouts, bilingual subtitles, and `<Still>` thumbnails. |
+| **Image Generator / Canva MCP** | Text-free editorial B-roll illustrations (`public/<slug>/references/`) and editable thumbnails / Instagram Reel covers (`topics/<slug>/thumbnails/`). |
 
 ## Step 1: Inspect the Raw Video (Non-Destructive)
 
-1. Scaffold the topic folders if they don't exist yet (`npm run new-topic -- <slug> "<Title>"`), and place the footage into `public/<slug>/<slug>.mp4` (or `public/<slug>/clean-conversation.mp4` if pre-cleaned — never overwrite the user's original recording).
-2. Run the inspection helper script to extract metadata, speech-pause timestamps, a visual contact sheet, and 20-second audio chunks into the conversation scratch directory:
+1. Scaffold the topic folders if they don't exist yet (`cd buena-onda-videos && npm run new-topic -- <slug> "<Title>"`), and place the footage into `public/<slug>/<slug>.mp4` (or `public/<slug>/clean-conversation.mp4` if pre-cleaned — never overwrite the user's original recording).
+2. Run the inspection helper script from `buena-onda-videos/` to extract metadata, speech-pause timestamps, a visual contact sheet, and 20-second audio chunks into the conversation scratch directory:
    ```bash
-   bash .agents/skills/buena-onda-video-editor/scripts/inspect-video.sh "public/<slug>/<file>.mp4" "<scratch-dir>/inspect"
+   cd buena-onda-videos && bash .agents/skills/buena-onda-video-editor/scripts/inspect-video.sh "public/<slug>/<file>.mp4" "<scratch-dir>/inspect"
    ```
 3. Inspect `<scratch-dir>/inspect/contact_sheet.jpg` and listen to the audio chunks (`chunk_*.mp3`) with `read_file` to note:
    - Speaker names & roles (typically **Khajan Pandey** — *Estudiante de Español* and **Maestro Jorge Ambriz** — *Maestro de Español*).
@@ -27,7 +47,7 @@ Follow this runbook whenever a new raw Spanish-learning conversation video is pr
 
 ## Step 2: Confirm Key Choices (Only If Ambiguous)
 
-If the user hasn't specified, ask briefly before building:
+Read `topics/<slug>/workflow.md` and `packaging/<slug>.md` first — only ask the user for choices not already locked there:
 - **Deliverables**: Long-form `16:9` YouTube (`1920×1080`), `9:16` Shorts (`1080×1920`), or both.
 - **Opening & Intro Style**:
   - **J-Cut Noir Opening + Brand Intro Plug-In** *(recommended for high production value)*: Audio + ambient synth bed lead over dark noir while the illustration rises cinematically, revealing the cold-open hook → brand intro bumper (`public/brand/Introduction-long.mp4` / `Introduction-shorts.mp4`) → main discussion.
@@ -99,11 +119,21 @@ Follow these rules to avoid known pitfalls in this project:
    - Components created with `Interactive.create({ layout: "none" })` must accept `readonly style?: React.CSSProperties` and spread `...style` on their root element.
    - Any `type: "number"` field in an `Interactive.create` schema must include `hiddenFromList: false`.
 
-## Step 6: Verify Before Delivering
+## Step 6: Verify Before Delivering (Human Gate Before Full Render)
 
 1. **Typecheck & Lint**: Run `npm run lint` (`eslint src && tsc`) — must exit with 0 errors and 0 warnings.
 2. **Visual Verification**: Render keyframe PNGs with `npx remotion still <CompositionId> <scratch-path> --frame=<n> --log=error` (intro, both speakers, visual panels, and frame 30 of every Short) and inspect every PNG with `read_file` to confirm zero overlapping labels, proper safe areas, and crisp typography.
 3. **Audio Cut Verification**: For each Short, render a low-res verification clip (`--scale=0.25 --frames=...`) covering the cut points, extract `.mp3` with `ffmpeg`, and listen with `read_file` to confirm smooth cuts and continuous audio.
-4. **Studio & Export Instructions**:
+4. **Studio Preview & Human Gate**:
    - Ensure Remotion Studio is running (`npx remotion studio`) and share direct `http://localhost:3000/<CompositionId>` preview links.
-   - Include exact `npx remotion render <CompositionId> out/<slug>/<file>.mp4` commands (only execute full MP4 renders if the user explicitly asks).
+   - Include exact `npx remotion render <CompositionId> out/<slug>/<file>.mp4` commands — **pause for user approval** before running full MP4 renders unless the user explicitly asked to render right away.
+
+## Step 6B: Thumbnails, Reel Covers & Export Validation
+
+1. **Create Thumbnails & Instagram Reel Covers**: Follow [Thumbnail & Cover Guide](./references/thumbnail-and-cover-guide.md) (Canva MCP `canva-thumbnail-maker` / `canva-instagram-post`, Remotion `<Still>`, or AI `image-generator`; usable before or after export with FFmpeg frame extraction). Save final PNG/JPGs to `buena-onda-videos/topics/<slug>/thumbnails/` and visually inspect every image with `read_file`.
+2. **Validate Every Rendered MP4** before handing off to Step 5 (`buena-onda-publish`):
+   ```bash
+   bash ../.agents/skills/buena-onda-publish/scripts/validate-export.sh "out/<slug>/<file>.mp4" <short|reel|long>
+   ```
+   *(From repo root: `bash .agents/skills/buena-onda-publish/scripts/validate-export.sh "buena-onda-videos/out/<slug>/<file>.mp4" <short|reel|long>`.)*
+3. **Human Gate to Publish:** Share links to the validated MP4(s) and thumbnail/cover image(s), and ask for approval before advancing to `buena-onda-publish` (Step 5).

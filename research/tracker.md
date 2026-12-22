@@ -30,6 +30,7 @@ All topic research and in-progress ideas live here from `idea` through `ready_to
 | Slug | Topic Title | Pillar | Status | File / Folder | Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `mexican-food` | *La Comida Mexicana* | Mexico & Spanish Culture | `scripting` | [`buena-onda-videos/topics/mexican-food/workflow.md`](../buena-onda-videos/topics/mexican-food/workflow.md) | Topic scaffolded; script & research pending. Not yet published. |
+| `pueblos-magicos-mexico` | *Pueblos Mágicos en Navidad: México vs. Bharat* | Mexico & Spanish Culture | `scripting` | [`buena-onda-videos/topics/pueblos-magicos-mexico/workflow.md`](../buena-onda-videos/topics/pueblos-magicos-mexico/workflow.md) | Locked packaging in [`packaging/pueblos-magicos-mexico.md`](../packaging/pueblos-magicos-mexico.md). Bilingual speaker script + shareable `recording-guide.html` ready to record with Maestro Jorge. |
 
 ---
 

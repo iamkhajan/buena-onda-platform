@@ -13,11 +13,19 @@ description: >-
 
 Use this skill whenever the user wants to **deep-dive a video topic** or **discover fresh topic ideas** for Buena Onda before packaging or scripting.
 
-## Step 0: Detect Mode
+## Inputs & Parameters
 
-Determine which mode applies (ask briefly only if unclear):
-- **Topic Deep-Dive (`deep-dive`):** User names a topic (e.g., *"research Mexican street food"* or *"deep dive into Día de los Muertos vs Pitru Paksha"*).
-- **Topic Discovery (`discovery`):** User wants new topic suggestions based on Buena Onda's identity, a content pillar, or what is currently working on YouTube/Instagram.
+- **`topic` or `pillar`** *(required)* — specific topic for `deep-dive`, or pillar/channel scope for `discovery`.
+- **`mode`** *(optional)* — `deep-dive` | `discovery` (inferred from prompt; ask briefly only if unclear).
+- **`<slug>`** *(optional)* — kebab-case slug (auto-generated if omitted).
+- **`--force`** *(optional)* — re-run scouts and overwrite an existing `research/<slug>.md`.
+
+## Step 0: Detect Mode & Already-Done Guard
+
+1. Determine which mode applies:
+   - **Topic Deep-Dive (`deep-dive`):** User names a topic (e.g., *"research Mexican street food"* or *"deep dive into Día de los Muertos vs Pitru Paksha"*).
+   - **Topic Discovery (`discovery`):** User wants new topic suggestions based on Buena Onda's identity, a content pillar, or what is currently working on YouTube/Instagram.
+2. **Already-Done Guard:** Check if `research/<slug>.md` already exists. If it does and `--force` was **not** passed, report its existing `verdict`, `overall_score`, and `status`, and **do not re-run scouts or overwrite it** — ask whether the user wants to reuse it, refresh it (`--force`), or advance to `buena-onda-packaging`.
 
 ## Step 1: Load Channel Context & Check Duplicates
 
@@ -40,22 +48,33 @@ Read [Scout Prompt Templates](./references/scout-prompts.md) and launch all **3 
 
 Stop calling tools after launching subagents and wait for all 3 reports to arrive.
 
-## Step 3: Synthesize into `research/<slug>.md`
+## Step 3: Synthesize & Score (`research/<slug>.md`)
 
 Create `research/<slug>.md` following [`research/_template.md`](../../../research/_template.md):
 - Keep it crisp and decision-ready (**1–2 pages max** — synthesize, don't paste raw dumps).
 - Merge all 3 scouts into:
-  1. **Executive Verdict & Why Buena Onda Wins This**
+  1. **Executive Verdict & Worth-Pursuing Scorecard** — score the topic (or each top candidate in `discovery`) on **5 criteria out of `10`** and calculate the weighted **Overall `/10`**:
+     - **Demand & Search Interest** (`25%`)
+     - **Competition Gap** (`20%`)
+     - **Cross-Cultural Fit (Mexico ↔ Bharat)** (`25%`)
+     - **Short-Form Hook Potential** (`20%`)
+     - **Effort-to-Payoff** (`10%`)
+     - Assign an explicit verdict based on Overall `/10`:
+       - **`GO` (`>= 7.5 / 10`)** — worth pursuing; recommend advancing to `packaging`.
+       - **`PIVOT` (`5.5 – 7.4 / 10`)** — promising core; needs a sharper cross-cultural twist or narrower hook before packaging.
+       - **`SKIP` (`< 5.5 / 10`)** — weak upside right now; recommend marking `parked` in `research/tracker.md`.
   2. **Top Ranked Angles / Candidate Topics** (3–5 ranked options for `discovery`, or 3 sharp angles for `deep-dive`)
   3. **YouTube & Instagram Landscape** (patterns + gaps)
   4. **Verified Facts, Cultural Parallels & Bilingual Hook Seeds** (`ES` / `EN` / optional Hindi + source URLs)
   5. **Decision & Next Step**
-- Keep frontmatter `status: researched` and `published_in_channel_context: false`.
+- Keep frontmatter `status: researched`, `verdict`, `overall_score`, and `published_in_channel_context: false`.
 
-## Step 4: Update Status Tracker (Strict Promotion Rule)
+## Step 4: Update Tracker & Mandatory Human Gate
 
-1. Update the row in `research/tracker.md` to `status: researched`, with a markdown link to `research/<slug>.md` and a 1-line note summarizing the top angle.
+Steps 1–3 run autonomously. **Always pause here for user confirmation** before advancing to Step 2 (`buena-onda-packaging`):
+
+1. Update the row in `research/tracker.md` to `status: researched`, with a markdown link to `research/<slug>.md` and a 1-line note including the **verdict + score** (e.g., `GO 8.4/10`).
 2. **Hard Rule — Protect `brand/channel-context.md`:**
    - **NEVER** add researched, candidate, packaging, scripting, or editing topics to `brand/channel-context.md`.
    - Only promote a topic into `brand/channel-context.md` **after** the user confirms it is `published` on YouTube and/or Instagram.
-3. Present a concise summary of the top ranked angle(s), link to `research/<slug>.md`, and ask the user which angle they want to move to `packaging` (or mark `parked`).
+3. Present the **Worth-Pursuing Verdict**, **Scorecard**, and top ranked angle(s) with a link to `research/<slug>.md`, and ask the user to confirm: **pursue & advance to `buena-onda-packaging`**, **pivot angle**, or **park it** (`status: parked`).

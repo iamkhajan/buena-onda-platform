@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guion Bilingüe (ES + EN) — Pueblos Mágicos en Navidad: México vs. Bharat</title>
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --card: #ffffff;
+      --ink: #182026;
+      --muted: #5c6770;
+      --border: #e5e0d8;
+      --teal: #1f9d8b;
+      --terracotta: #e07a3d;
+      --gold: #c98a18;
+      --soft-teal: #eef8f6;
+      --soft-warm: #fdf4ee;
+      --soft-gold: #fdf9ec;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      padding: 28px 20px 64px;
+    }
+    .container { max-width: 980px; margin: 0 auto; }
+    .accent-bar { display: flex; height: 6px; border-radius: 999px; overflow: hidden; margin-bottom: 22px; }
+    .accent-bar span:nth-child(1) { flex: 1; background: var(--teal); }
+    .accent-bar span:nth-child(2) { flex: 1; background: var(--terracotta); }
+    .accent-bar span:nth-child(3) { flex: 1; background: var(--gold); }
+    .top-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+    .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal); margin-bottom: 6px; }
+    h1 { margin: 0; font-size: 29px; line-height: 1.2; }
+    .subtitle { margin: 6px 0 20px; color: var(--muted); font-size: 14.5px; }
+    button.print-btn {
+      font: inherit; font-size: 13.5px; font-weight: 600;
+      padding: 9px 14px; border-radius: 10px; border: 1px solid var(--teal);
+      background: var(--teal); color: #fff; cursor: pointer;
+    }
+    button.print-btn:hover { opacity: 0.92; }
+    .speakers { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 20px; }
+    .speaker-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 15px 18px; }
+    .speaker-card.jorge { border-top: 4px solid var(--teal); }
+    .speaker-card.khajan { border-top: 4px solid var(--terracotta); }
+    .badge { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; margin-bottom: 6px; }
+    .badge.teal { background: var(--soft-teal); color: var(--teal); }
+    .badge.warm { background: var(--soft-warm); color: var(--terracotta); }
+    .badge.gold { background: var(--soft-gold); color: var(--gold); }
+    .hook-box {
+      background: var(--soft-gold); border: 1px solid #ecd598; border-left: 5px solid var(--gold);
+      border-radius: 14px; padding: 16px 20px; margin-bottom: 20px;
+    }
+    .hook-box h2 { margin: 0 0 8px; font-size: 16.5px; color: #7a5209; }
+    .hook-box p { margin: 4px 0; font-size: 14px; }
+    h2.section-title { font-size: 19px; margin: 28px 0 12px; }
+    .checklist-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; margin-bottom: 20px; }
+    .check-item { display: flex; gap: 9px; align-items: flex-start; font-size: 13.5px; cursor: pointer; }
+    .check-item input { margin-top: 4px; accent-color: var(--teal); transform: scale(1.1); }
+    .pronun-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+    .pill { background: var(--card); border: 1px solid var(--border); border-radius: 999px; padding: 6px 12px; font-size: 12.5px; }
+    .pill strong { color: var(--ink); }
+    .pill span { color: var(--muted); }
+    .section-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; margin-bottom: 16px; break-inside: avoid; }
+    .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid var(--border); padding-bottom: 10px; gap: 8px; flex-wrap: wrap; }
+    .section-header h3 { margin: 0; font-size: 16.5px; }
+    .time { font-size: 12px; font-weight: 700; color: var(--muted); background: #f3efe9; padding: 3px 10px; border-radius: 999px; }
+    .pause-row { text-align: center; margin: 8px 0; }
+    .pause-badge { display: inline-block; font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #8c6412; background: #fbf4e2; border: 1px dashed #e2c980; padding: 2px 10px; border-radius: 999px; }
+    .turn { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border); }
+    .turn.jorge { background: #f7fcfb; border-left: 4px solid var(--teal); }
+    .turn.khajan { background: #fef9f5; border-left: 4px solid var(--terracotta); }
+    .turn-meta { grid-column: 1 / -1; font-size: 12px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: -4px; }
+    .turn.jorge .turn-meta { color: var(--teal); }
+    .turn.khajan .turn-meta { color: var(--terracotta); }
+    .lang-tag { display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: 0.06em; padding: 2px 6px; border-radius: 4px; margin-right: 6px; vertical-align: middle; }
+    .lang-es { background: #182026; color: #fff; }
+    .lang-en { background: #e8e2d8; color: #3a4248; }
+    .es-text { font-size: 14.5px; font-weight: 500; color: var(--ink); }
+    .en-text { font-size: 13.5px; color: var(--muted); }
+    @media (max-width: 760px) { .speakers, .turn, .checklist-grid { grid-template-columns: 1fr; } }
+    @media print { button.print-btn { display: none; } body { background: #fff; padding: 10px; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="accent-bar"><span></span><span></span><span></span></div>
+    <div class="top-row">
+      <div>
+        <div class="eyebrow">Buena Onda · Guía de Grabación para Dos Hablantes · ES + EN</div>
+        <h1>Pueblos Mágicos en Navidad: México vs. Bharat</h1>
+        <p class="subtitle">Long-Form <code>16:9</code> (~4:30–5:00) + 3 Shorts/Reels <code>9:16</code> (&lt;60s) · Thumbnail: <strong>Concept A</strong> (<code>3 PUEBLOS EN NAVIDAD · CDMX = 0!</code>)</p>
+      </div>
+      <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
+    </div>
+
+    <div class="speakers">
+      <div class="speaker-card khajan">
+        <span class="badge warm">Hablante 1 · Preguntas &amp; Bharat</span>
+        <div><strong>Khajan Pandey</strong></div>
+        <div style="color: var(--muted); font-size: 13px; margin-top: 4px;">Abre el gancho (Hook) y los 3 Shorts · Pregunta como viajero primerizo · Presenta <strong>Nainital</strong> y <strong>Mukteshwar</strong> como pueblos mágicos soñados de Bharat.</div>
+      </div>
+      <div class="speaker-card jorge">
+        <span class="badge teal">Hablante 2 · Guía Nativo de México</span>
+        <div><strong>Maestro Jorge Ambriz</strong></div>
+        <div style="color: var(--muted); font-size: 13px; margin-top: 4px;">Explica 177 Pueblos Mágicos, CDMX = 0, San Miguel (UNESCO 2008), <em>pueblear</em>, Tlalpujahua, Chignahuapan, Atlixco y 4 consejos reales.</div>
+      </div>
+    </div>
+
+    <div class="hook-box">
+      <h2>What Is the Hook? (First 3–5 Seconds)</h2>
+      <p><strong>Curiosity + Holiday Intent + Cultural Payoff:</strong> We open on <strong>Khajan</strong> breaking the beach-only stereotype with a shock stat (<em>"177 Pueblos Mágicos… and CDMX has ZERO?!"</em>) → <strong>Maestro Jorge</strong> immediately introduces the real Mexican verb <strong><em>pueblear</em></strong>.</p>
+      <p style="color:#6d5119; font-size:13px;"><strong>Tone tip:</strong> Don't read word-for-word like a news anchor — treat every turn as a warm, curious café chat between friends.</p>
+    </div>
+
+    <h2 class="section-title">Two-Person Pre-Recording Checklist</h2>
+    <div class="checklist-grid">
+      <label class="check-item"><input type="checkbox" /> <span><strong>Headphones / earbuds</strong> on both hosts (zero speaker echo).</span></label>
+      <label class="check-item"><input type="checkbox" /> <span><strong>16:9 · 1080p · 30fps</strong>, eye-level camera, both faces centered (safe for 9:16 crop).</span></label>
+      <label class="check-item"><input type="checkbox" /> <span><strong>Front lighting</strong> (no bright window behind) + hide meeting name tags.</span></label>
+      <label class="check-item"><input type="checkbox" /> <span><strong>5-min pronunciation warm-up</strong> using the quick card below.</span></label>
+      <label class="check-item"><input type="checkbox" /> <span><strong>3s silent smile</strong> before first word + <strong>1–2s silence</strong> between turns.</span></label>
+      <label class="check-item"><input type="checkbox" /> <span><strong>Retake rule:</strong> Never stop recording — pause 2s, smile, restart the sentence.</span></label>
+      <label class="check-item"><input type="checkbox" /> <span><strong>90s Shorts pickups</strong> right after Bloque 5 (3 hook lines below).</span></label>
+      <label class="check-item"><input type="checkbox" /> <span><strong>2s silent tail + 3 thumbnail poses</strong> (curious, pointing, smiling).</span></label>
+    </div>
+
+    <div class="pronun-bar">
+      <div class="pill"><strong>pueblear</strong> <span>pweh-bleh-AHR</span></div>
+      <div class="pill"><strong>Tlalpujahua</strong> <span>tlahl-poo-HAH-wah</span></div>
+      <div class="pill"><strong>Chignahuapan</strong> <span>cheeg-nah-WAH-pahn</span></div>
+      <div class="pill"><strong>Atlixco</strong> <span>ah-TLEES-koh</span></div>
+      <div class="pill"><strong>Huasca</strong> <span>WAHS-kah</span></div>
+      <div class="pill"><strong>empedrados</strong> <span>ehm-peh-DRAH-dohs</span></div>
+      <div class="pill"><strong>Nainital</strong> <span>NY-nee-tahl</span></div>
+      <div class="pill"><strong>Mukteshwar</strong> <span>mook-TESH-wahr</span></div>
+    </div>
+
+    <h2 class="section-title">Guion Paso a Paso (Español para hablar · English for reference)</h2>
+
+    <!-- BLOQUE 0 -->
+    <div class="section-card">
+      <div class="section-header">
+        <h3>00 · Cold Open / Gancho (Hook)</h3>
+        <span class="time">0:00 – 0:20</span>
+      </div>
+      <div class="pause-row"><span class="pause-badge">Silencio inicial · 3s sonriendo a cámara</span></div>
+      <div class="turn khajan">
+        <div class="turn-meta">Khajan · Gancho (Hook)</div>
+        <div class="es-text"><span class="lang-tag lang-es">ES</span>"Maestro, quiero ir a México en Navidad por primera vez… ¿es verdad que hay ciento setenta y siete Pueblos Mágicos, pero la Ciudad de México no tiene ni uno?"</div>
+        <div class="en-text"><span class="lang-tag lang-en">EN</span>"Maestro, I want to visit Mexico for Christmas for the first time… is it true there are 177 Pueblos Mágicos, yet Mexico City has zero?"</div>
+      </div>
+      <div class="pause-row"><span class="pause-badge">Pausa limpia · 1–2s</span></div>
+      <div class="turn jorge">
+        <div class="turn-meta">Maestro Jorge · Respuesta Hook</div>
+        <div class="es-text"><span class="lang-tag lang-es">ES</span>"¡Así es, Khajan! Y en diciembre, para muchos mexicanos, el plan no es la playa… ¡es salir a <strong>pueblear</strong> entre montañas, luces y esferas!"</div>
+        <div class="en-text"><span class="lang-tag lang-en">EN</span>"That's right, Khajan! And in December, for many Mexicans, the plan isn't the beach… it's heading out to <em>pueblear</em> (explore small towns) among mountains, lights, and glass ornaments!"</div>
+      </div>
+      <div class="pause-row"><span class="pause-badge">Pausa limpia · 1–2s (Aquí entra el Brand Intro en edición)</span></div>
+    </div>
+
+    <!-- BLOQUE 1 -->
+    <div class="section-card">
+      <div class="section-header">
+        <h3>01 · ¿Qué hace "mágico" a un Pueblo Mágico?</h3>
+        <span class="time">0:20 – 1:20</span>
+      </div>
+      <div class="turn khajan">
+        <div class="turn-meta">Khajan</div>
+        <div class="es-text"><span class="lang-tag lang-es">ES</span>"¡Me encanta esa palabra: <strong>pueblear</strong>! Pero para alguien que viaja por primera vez: ¿qué significa realmente <em>Pueblo Mágico</em>?"</div>
+        <div class="en-text"><span class="lang-tag lang-en">EN</span>"I love that word: <em>pueblear</em>! But for someone traveling for the first time: what does <em>Pueblo Mágico</em> really mean?"</div>
+      </div>
+      <div class="pause-row"><span class="pause-badge">Pausa limpia · 1–2s</span></div>
+      <div class="turn jorge">
+        <div class="turn-meta">Maestro Jorge</div>
+        <div class="es-text"><span class="lang-tag lang-es">ES</span>"Es un programa oficial de México que empezó en <strong>2001</strong> para reconocer pueblos con mucha historia, tradiciones, comida y arquitectura especial. El primero fue <strong>Huasca de Ocampo</strong>, en Hidalgo. Hoy ya son <strong>177</strong> en todo el país — y el Estado de México, Jalisco y Puebla empatan con <strong>12 cada uno</strong>. Pero la Ciudad de México tiene <strong>cero</strong>, porque es una metrópoli gigante."</div>
+        <div class="en-text"><span class="lang-tag lang-en">EN</span>"It's an official Mexican program that started in 2001 to recognize towns rich in history, traditions, food, and special architecture. The first was Huasca de Ocampo, in Hidalgo. Today there are 177 nationwide—and State of Mexico, Jalisco, and Puebla are tied at 12 each. Yet Mexico City has zero, because it's a giant metropolis."</div>
+      </div>
+      <div class="pause-row"><span class="pause-badge">Pausa limpia · 1–2s</span></div>
+      <div class="turn khajan">
+        <div class="turn-meta">Khajan · Mito / Trivia</div>
+        <div class="es-text"><span class="lang-tag lang-es">ES</span>"¡Qué curioso! Oiga maestro, también leí que <strong>San Miguel de Allende</strong> <em>no</em> es un Pueblo Mágico… ¿es verdad?"</div>
+        <div class="en-text"><span class="lang-tag lang-en">EN</span>"How interesting! Wait maestro, I also read that San Miguel de Allende is <em>not</em> a Pueblo Mágico… is that true?"</div>
+      </div>
+      <div class="pause-row"><span class="pause-badge">Pausa limpia · 1–2s</span></div>
+      <div class="turn jorge">
+        <div class="turn-meta">Maestro Jorge</div>
+        <div class="es-text"><span class="lang-tag lang-es">ES</span>"¡Muy buena pregunta! Sí fue Pueblo Mágico desde 2002, pero en <strong>2008</strong> salió de la lista porque la UNESCO lo nombró <strong>Patrimonio Cultural de la Humanidad</strong>. No fue un castigo — ¡fue como graduarse a las ligas mayores!"</div>
+        <div class="en-text"><span class="lang-tag lang-en">EN</span>"Great question! It <em>was</em> a Pueblo Mágico from 2002, but in 2008 it left the list because UNESCO named it a World Heritage Site. It wasn't a demotion—it was like graduating to the major leagues!"</div>
+      </div>
+    </div>
+
+    <!-- BLOQUE 2 -->
+    <div class="section-card">
+      <div class="section-header">
+        <h3>02 · 3 Pueblos Mágicos cerca de CDMX en Navidad y Año Nuevo</h3>
+        <span class="time">1:20 – 2:45</span>
+      </div>
+      <div class="turn khajan">
+        <div class="turn-meta">Khajan</div>
+        <div class="es-text"><span class="lang-tag lang-es">ES</span>"Si llego a la Ciudad de México en Navidad o Año Nuevo y no quiero perderme entre 177 opciones… ¿cuáles <strong>tres</strong> pueblos me recomienda para mi primer viaje?"</div>
+        <div class="en-text"><span class="lang-tag lang-en">EN</span>"If I arrive in Mexico City around Christmas or New Year and don't want to get lost among 177 options… which three towns do you recommend for my first trip?"</div>
+      </div>
+      <div class="pause-row"><span class="pause-badge">Pausa limpia · 1–2s</span></div>
+      <div class="turn jorge">
+        <div class="turn-meta">Maestro Jorge · 1. Tlalpujahua</div>
+        <div class="es-text"><span class="lang-tag lang-es">ES</span>"Todos están a unas dos horas y media o tres de la capital. Número uno: <strong>Tlalpujahua</strong>, en Michoacán. Le dicen <em>'el Pueblo de la Eterna Navidad'</em> porque cientos de familias fabrican <strong>esferas</strong> de vidrio soplado todo el año. Caminar por sus talleres y mercados en diciembre es increíble."</div>
+        <div class="en-text"><span class="lang-tag lang-en">EN</span>"They're all about 2.5–3 hours from the capital. Number one: Tlalpujahua, in Michoacán. It's called 'the Town of Eternal Christmas' because hundreds of families make hand-blown glass ornaments (<em>esferas</em>) all year long. Walking through its workshops and markets in December is incredible."</div>
+      </div>
+      <div class="pause-row"><span class="pause-badge">Pausa limpia · 1–2s</span></div>
+      <div class="turn jorge">
+        <div class="turn-meta">Maestro Jorge · 2. Chignahuapan</div>
+        <div class="es-text"><span class="lang-tag lang-es">ES</span>"Número dos: <strong>Chignahuapan</strong>, en Puebla. Tiene una esfera gigante en la plaza, laguna para pasear… y <strong>aguas termales</strong>, ¡perfectas para el frío de diciembre y enero!"</div>
+        <div class="en-text"><span class="lang-tag lang-en">EN</span>"Number two: Chignahuapan, in Puebla. It has a giant ornament in the square, a lagoon to stroll by… and hot springs (<em>aguas termales</em>), perfect for the December and January cold!"</div>
+      </div>
+      <div class="pause-row"><span class="pause-badge">Pausa limpia · 1–2s</span></div>
+      <div class="turn jorge">
+        <div class="turn-meta">Maestro Jorge · 3. Atlixco</div>
+        <div class="es-text"><span class="lang-tag lang-es">ES</span>"Y número tres: <strong>Atlixco</strong>, también en Puebla. Ahí está la famosa <strong>Villa Iluminada</strong>, un recorrido enorme de luces al pie del volcán Popocatépetl que sigue encendido hasta el <strong>Día de Reyes</strong>, el 6 de enero."</div>
+        <div class="en-text"><span class="lang-tag lang-en">EN</span>"And number three: Atlixco, also in Puebla. That's where the famous Villa Iluminada is—a huge light trail at the foot of the Popocatépetl volcano that stays lit through Three Kings' Day, January 6."</div>
+      </div>
+      <div class="pause-row"><span class="pause-badge">Pausa limpia · 1–2s</span></div>
+      <div class="turn khajan">
+        <div class="turn-meta">Khajan · Vocabulario Navideño</div>
+        <div class="es-text"><span class="lang-tag lang-es">ES</span>"Y maestro, en esas fechas ¿qué palabras y tradiciones voy a escuchar en la calle?"</div>
+        <div class="en-text"><span class="lang-tag lang-en">EN</span>"And maestro, during those dates what words and traditions will I hear in the street?"</div>
+      </div>
+      <div class="pause-row"><span class="pause-badge">Pausa limpia · 1–2s</span></div>
+      <div class="turn jorge">
+        <div class="turn-meta">Maestro Jorge</div>
+        <div class="es-text"><span class="lang-tag lang-es">ES</span>"Seguro vas a escuchar <strong>posadas</strong> — las fiestas del 16 al 24 con piñata de siete picos —, vas a probar un <strong>ponche navideño</strong> bien calientito y <strong>buñuelos</strong> con miel. Y en Año Nuevo, ¡prepárate para comer <strong>las doce uvas</strong> a medianoche… y salir a dar la vuelta con una <strong>maleta</strong> si quieres viajar más!"</div>
+        <div class="en-text"><span class="lang-tag lang-en">EN</span>"You'll definitely hear about <em>posadas</em> (Dec 16–24 with a 7-point piñata), try warm spiced <em>ponche navideño</em> and crispy <em>buñuelos</em>. And on New Year's Eve, get ready to eat 12 grapes at midnight… and walk around with a suitcase (<em>la maleta</em>) if you want to travel more!"</div>
+      </div>
+    </div>
+
+    <!-- BLOQUE 3 -->
+    <div class="section-card">
+      <div class="section-header">
+        <h3>03 · 4 Consejos reales para tu primer viaje</h3>
+        <span class="time">2:45 – 3:25</span>
+      </div>
+      <div class="turn khajan">
+        <div class="turn-meta">Khajan</div>
+        <div class="es-text"><span class="lang-tag lang-es">ES</span>"Antes de hacer mi maleta, maestro: ¿qué errores comunes cometen los viajeros en su primera vez?"</div>
+        <div class="en-text"><span class="lang-tag lang-en">EN</span>"Before I pack my suitcase, maestro: what common mistakes do first-time travelers make?"</div>
+      </div>
+      <div class="pause-row"><span class="pause-badge">Pausa limpia · 1–2s</span></div>
+      <div class="turn jorge">
+        <div class="turn-meta">Maestro Jorge</div>
+        <div class="es-text"><span class="lang-tag lang-es">ES</span>"Cuatro consejos rápidos. <strong>Uno:</strong> en el centro de México muchos pueblos están a más de dos mil metros de altura — ¡en las noches de diciembre hace <strong>mucho frío</strong>! Lleva chamarra y capas. <strong>Dos:</strong> trae zapatos cómodos para las calles <strong>empedradas</strong>. <strong>Tres:</strong> lleva <strong>efectivo</strong> en billetes chicos para artesanías y mercados. Y <strong>cuatro:</strong> viaja siempre de día y reserva temprano, porque en Navidad y Año Nuevo se llena muchísimo."</div>
+        <div class="en-text"><span class="lang-tag lang-en">EN</span>"Four quick tips. One: in central Mexico many towns sit over 2,000 meters up—December nights get genuinely cold! Bring a jacket and layers. Two: wear sturdy shoes for steep cobblestone streets (<em>empedrados</em>). Three: carry cash (<em>efectivo</em>) in small bills for crafts and markets. And four: always travel during daylight and book early, because Christmas and New Year get very crowded."</div>
+      </div>
+    </div>
+
+    <!-- BLOQUE 4 -->
+    <div class="section-card">
+      <div class="section-header">
+        <h3>04 · Giro Buena Onda: ¿Y si existieran en Bharat? (Nainital &amp; Mukteshwar)</h3>
+        <span class="time">3:25 – 4:30</span>
+      </div>
+      <div class="turn khajan">
+        <div class="turn-meta">Khajan · Puente Cultural</div>
+        <div class="es-text"><span class="lang-tag lang-es">ES</span>"Escuchando todo eso… me siento un poco en casa. En <strong>Bharat</strong> todavía <strong>no</strong> tenemos un programa oficial de <em>Pueblos Mágicos</em>, pero tenemos pueblos de montaña increíbles en el Himalaya, en Uttarakhand. <strong>¡Imagínese</strong> si creáramos la lista mañana!"</div>
+        <div class="en-text"><span class="lang-tag lang-en">EN</span>"Hearing all of that… I actually feel a bit at home. In Bharat we don't have an official <em>Pueblos Mágicos</em> program yet, but we have incredible mountain towns in the Himalayas, in Uttarakhand. Imagine if we created the list tomorrow!"</div>
+      </div>
+      <div class="pause-row"><span class="pause-badge">Pausa limpia · 1–2s</span></div>
+      <div class="turn jorge">
+        <div class="turn-meta">Maestro Jorge</div>
+        <div class="es-text"><span class="lang-tag lang-es">ES</span>"¡A ver, Khajan! ¿A cuáles pueblos de India nominarías tú como <strong>Pueblos Mágicos</strong>?"</div>
+        <div class="en-text"><span class="lang-tag lang-en">EN</span>"Let's hear it, Khajan! Which towns in India would <em>you</em> nominate as Pueblos Mágicos?"</div>
+      </div>
+      <div class="pause-row"><span class="pause-badge">Pausa limpia · 1–2s</span></div>
+      <div class="turn khajan">
+        <div class="turn-meta">Khajan · Nainital &amp; Mukteshwar</div>
+        <div class="es-text"><span class="lang-tag lang-es">ES</span>"El primero sería <strong>Nainital</strong>, a unos dos mil ochenta metros: tiene un lago esmeralda rodeado de pinos, casas históricas de estilo colonial, un templo sagrado y noches bien frías en invierno — muy parecido al ambiente de Chignahuapan. Y el segundo sería <strong>Mukteshwar</strong>, un poco más arriba, a unos dos mil doscientos metros: es súper tranquilo, lleno de bosques de cedro, con un templo antiguo de más de trescientos años en el acantilado y vista a los picos nevados del Himalaya. <em>(opcional: Bilkul pahadon ka jaadu!)</em>"</div>
+        <div class="en-text"><span class="lang-tag lang-en">EN</span>"My first pick would be Nainital, around 2,084 m: an emerald lake surrounded by pines, historic colonial homes, a sacred temple, and crisp cold winter nights—very similar to Chignahuapan's vibe. And my second would be Mukteshwar, a bit higher at ~2,200 m: super peaceful, cedar forests, a 350-year-old cliffside temple, and views of snow-capped Himalayan peaks. <em>(optional Hindi: Pure mountain magic!)</em>"</div>
+      </div>
+      <div class="pause-row"><span class="pause-badge">Pausa limpia · 1–2s</span></div>
+      <div class="turn jorge">
+        <div class="turn-meta">Maestro Jorge · Aprobación Oficial Buena Onda</div>
+        <div class="es-text"><span class="lang-tag lang-es">ES</span>"¡Wow! Un lago en la montaña, pinos, historia, frío y vistas de nieve… ¡con todo respeto a SECTUR, por mí <strong>Nainital y Mukteshwar</strong> ya están aprobados como <em>Pueblos Mágicos</em> de Buena Onda! Además, esa vibra de luces festivas y escapar del caos de la gran ciudad es igualita en México y en Bharat."</div>
+        <div class="en-text"><span class="lang-tag lang-en">EN</span>"Wow! A mountain lake, pines, history, crisp cold, and snow views… with all due respect to SECTUR, in my book Nainital and Mukteshwar are officially approved as Buena Onda Pueblos Mágicos! Plus, that vibe of festive lights and escaping big-city chaos is the exact same in Mexico and Bharat."</div>
+      </div>
+    </div>
+
+    <!-- BLOQUE 5 -->
+    <div class="section-card">
+      <div class="section-header">
+        <h3>05 · Cierre y CTA</h3>
+        <span class="time">4:30 – 5:00</span>
+      </div>
+      <div class="turn jorge">
+        <div class="turn-meta">Maestro Jorge</div>
+        <div class="es-text"><span class="lang-tag lang-es">ES</span>"Así que si viajas a México esta Navidad o Año Nuevo: no te quedes solo en la playa… ¡sal a <strong>pueblear</strong>! Y muy felices fiestas a todos."</div>
+        <div class="en-text"><span class="lang-tag lang-en">EN</span>"So if you're traveling to Mexico this Christmas or New Year: don't just stay at the beach… go <em>puebleando</em>! And very happy holidays to everyone."</div>
+      </div>
+      <div class="pause-row"><span class="pause-badge">Pausa limpia · 1–2s</span></div>
+      <div class="turn khajan">
+        <div class="turn-meta">Khajan · CTA</div>
+        <div class="es-text"><span class="lang-tag lang-es">ES</span>"¡Muchas gracias, maestro! Y tú que nos ves, cuéntanos en los comentarios: ¿qué <strong>Pueblo Mágico</strong> de México recomiendas para la primera vez… y si India tuviera sus propios <em>Pueblos Mágicos</em>, ¿pondrías a <strong>Nainital</strong>, <strong>Mukteshwar</strong>, o cuál otro? ¡Suscríbete y nos vemos en el próximo video de Buena Onda!"</div>
+        <div class="en-text"><span class="lang-tag lang-en">EN</span>"Thank you so much, maestro! Tell us in the comments: which Pueblo Mágico in Mexico do you recommend for a first-timer… and if India had its own Pueblos Mágicos, would you pick Nainital, Mukteshwar, or another town? Subscribe and see you in the next Buena Onda video!"</div>
+      </div>
+      <div class="pause-row"><span class="pause-badge">Silencio final · 2s sonriendo + 3 poses para miniatura</span></div>
+    </div>
+
+    <!-- PICKUPS -->
+    <div class="section-card" style="border-top: 4px solid var(--gold);">
+      <div class="section-header">
+        <h3>Bonus · 90s Shorts Hook Pickup Takes (Khajan Only)</h3>
+        <span class="badge gold" style="margin:0;">Opcional al final</span>
+      </div>
+      <p style="font-size:13.5px; color:var(--muted); margin-top:0;">Record these 3 crisp opening lines right after wrapping Bloque 5 (leave 2 seconds of silence between each):</p>
+      <div class="turn khajan" style="margin-bottom:8px;">
+        <div class="turn-meta">Short 1 / Reel 1</div>
+        <div class="es-text"><span class="lang-tag lang-es">ES</span>"Maestro, si México tiene 177 Pueblos Mágicos, ¿por qué la Ciudad de México no tiene ni uno?"</div>
+        <div class="en-text"><span class="lang-tag lang-en">EN</span>"Maestro, if Mexico has 177 Pueblos Mágicos, why does Mexico City have zero?"</div>
+      </div>
+      <div class="turn khajan" style="margin-bottom:8px;">
+        <div class="turn-meta">Short 2 / Reel 2</div>
+        <div class="es-text"><span class="lang-tag lang-es">ES</span>"Oiga maestro, ¿es cierto que San Miguel de Allende <strong>no</strong> es un Pueblo Mágico?"</div>
+        <div class="en-text"><span class="lang-tag lang-en">EN</span>"Wait maestro, is it true San Miguel de Allende is <em>not</em> a Pueblo Mágico?"</div>
+      </div>
+      <div class="turn khajan">
+        <div class="turn-meta">Short 3 / Reel 3</div>
+        <div class="es-text"><span class="lang-tag lang-es">ES</span>"Maestro, en India todavía no tenemos Pueblos Mágicos… ¿pero cree que <strong>Nainital</strong> y <strong>Mukteshwar</strong> calificarían?"</div>
+        <div class="en-text"><span class="lang-tag lang-en">EN</span>"Maestro, in India we don't have Pueblos Mágicos yet… do you think Nainital and Mukteshwar would qualify?"</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

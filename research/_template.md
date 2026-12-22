@@ -4,6 +4,8 @@ title: "<Working Topic Title>"
 pillar: "Mexico & Spanish Culture | Bharat ↔ Mexico Cultural Comparisons | Hindi ↔ Spanish Phrases & Expressions"
 mode: "deep-dive" # deep-dive | discovery
 status: "researched" # idea | researching | researched | packaging | scripting | recording | editing | ready_to_publish | published | parked
+verdict: "GO" # GO (>= 7.5) | PIVOT (5.5-7.4) | SKIP (< 5.5)
+overall_score: 0.0
 created: "YYYY-MM-DD"
 updated: "YYYY-MM-DD"
 target_platforms:
@@ -19,11 +21,21 @@ published_in_channel_context: false
 
 ---
 
-## 1. Executive Verdict & Why Buena Onda Wins This
+## 1. Executive Verdict & Worth-Pursuing Scorecard
 
+- **Verdict:** `GO` *(>= 7.5)* | `PIVOT` *(5.5–7.4)* | `SKIP` *(< 5.5)* — **Overall Score: `X.X / 10`**
 - **Core insight (1–2 sentences):**
 - **Best audience bridge:** *(Why English/Hindi Spanish learners AND/OR Spanish speakers curious about Bharat will care)*
 - **Recommended format:** `Long-Form 16:9` + `Short 9:16` / `Reel 9:16` (or Short-first test)
+
+| Criterion | Weight | Score (`/10`) | Weighted | Evidence / Note |
+| :--- | :---: | :---: | :---: | :--- |
+| **Demand & Search Interest** | 25% | `/10` | | |
+| **Competition Gap** | 20% | `/10` | | |
+| **Cross-Cultural Fit (Mexico ↔ Bharat)** | 25% | `/10` | | |
+| **Short-Form Hook Potential** | 20% | `/10` | | |
+| **Effort-to-Payoff** | 10% | `/10` | | |
+| **Overall Weighted Score** | **100%** | — | **`X.X / 10`** | **`GO` / `PIVOT` / `SKIP`** |
 
 ---
 
