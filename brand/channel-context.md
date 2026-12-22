@@ -19,8 +19,10 @@ Single source of truth for Buena Onda's identity, voice, audience, and **already
 
 | Host | Role | On-Camera Energy |
 | :--- | :--- | :--- |
-| **Khajan Pandey** | *Estudiante de Español* (Learner) | Curious, relatable, asks the opening hook question, brings Indian/Bharat culture & Hindi parallels. |
-| **Maestro Jorge Ambriz** | *Maestro de Español · Mexico City* (Teacher) | Warm, expressive, explains natural Mexican Spanish, cultural nuances, and everyday usage. |
+| **Khajan Pandey** | **Spanish learner** *(Estudiante de Español · non-native, Hindi/English background from India/Bharat)* | Curious and relatable; speaks clear, learner-friendly Spanish, asks the opening hook question, and brings Indian/Bharat culture & Hindi parallels. |
+| **Maestro Jorge Ambriz** | **Native Spanish speaker from Mexico** *(Maestro de Español · Mexico City)* | Warm and expressive; speaks natural, authentic Mexican Spanish, explains cultural nuances, and gently guides/enriches Khajan's phrasing. |
+
+**Script & Content Rule:** Always preserve the **Spanish learner ↔ native Mexican Spanish speaker** dynamic — keep Khajan's lines natural and learner-accessible (avoid overly advanced native slang), and let Maestro Jorge model authentic Mexican Spanish.
 
 **Shorts rule:** Every Short/Reel opens on camera with **Khajan** asking the hook question, then cuts cleanly to **Maestro Jorge** answering (or trading crisp beats).
 
