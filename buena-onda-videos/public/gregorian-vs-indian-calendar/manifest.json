@@ -1,0 +1,75 @@
+{
+  "slug": "gregorian-vs-indian-calendar",
+  "title": "Calendario Gregoriano vs. Calendario de Bharat",
+  "speakers": {
+    "gregorian": "Maestro Jorge Ambriz",
+    "bharat": "Khajan Pandey"
+  },
+  "sourceDocUrl": "https://docs.google.com/document/d/1PFJ_mEHDrLmQktHH7ezTX15Iqc0QYa2aNKDPoPfoOHk/edit?tab=t.0",
+  "targetDurationSec": 180,
+  "subtitleLanguages": ["es", "en", "hi"],
+  "status": "pre-production-ready",
+  "rawFootageTarget": "public/gregorian-vs-indian-calendar/raw.mp4",
+  "palette": {
+    "backdrop": "#0D121A",
+    "gregorianAccent": "#1F9D8B",
+    "indianAccent": "#E07A3D",
+    "goldAccent": "#E6A82E",
+    "secondaryText": "#F6D794"
+  },
+  "thumbnails": [
+    {
+      "id": "option-a-split",
+      "file": "gregorian-vs-indian-calendar/thumbnails/thumbnail-option-a-split.jpg",
+      "description": "50/50 split Gregorian solar calendar vs. Indian lunisolar Panchang wheel"
+    },
+    {
+      "id": "option-b-speaker-ready",
+      "file": "gregorian-vs-indian-calendar/thumbnails/thumbnail-option-b-speaker-ready.jpg",
+      "description": "Left graphic comparison with clean right third for presenter cutout"
+    },
+    {
+      "id": "option-c-doc-style",
+      "file": "gregorian-vs-indian-calendar/thumbnails/thumbnail-option-c-doc-style.jpg",
+      "description": "Clean typo-free side-by-side Gregorian calendar sheet vs. Indian Panchang card inspired by the Google Doc reference"
+    }
+  ],
+  "references": [
+    {
+      "id": "doc-inspiration-thumbnail",
+      "file": "gregorian-vs-indian-calendar/references/doc-inspiration-thumbnail.png",
+      "chapter": "reference-only",
+      "shorts": []
+    },
+    {
+      "id": "gregorian-solar-orbit",
+      "file": "gregorian-vs-indian-calendar/references/01-gregorian-solar-orbit.jpg",
+      "chapter": "02-bloque-1-gregoriano",
+      "shorts": ["short-3-diwali-dates"]
+    },
+    {
+      "id": "indian-lunisolar-panchang",
+      "file": "gregorian-vs-indian-calendar/references/02-indian-lunisolar-panchang.jpg",
+      "chapter": "03-bloque-2-india",
+      "shorts": ["short-3-diwali-dates"]
+    },
+    {
+      "id": "origins-rome-vs-india",
+      "file": "gregorian-vs-indian-calendar/references/03-origins-rome-vs-india.jpg",
+      "chapter": "02-bloque-1-gregoriano",
+      "shorts": ["short-1-year-2083"]
+    },
+    {
+      "id": "new-year-and-festivals",
+      "file": "gregorian-vs-indian-calendar/references/04-new-year-and-festivals.jpg",
+      "chapter": "03-bloque-2-india",
+      "shorts": ["short-3-diwali-dates"]
+    },
+    {
+      "id": "month-names-origins",
+      "file": "gregorian-vs-indian-calendar/references/05-month-names-origins.jpg",
+      "chapter": "02-bloque-1-gregoriano",
+      "shorts": ["short-2-month-names"]
+    }
+  ]
+}

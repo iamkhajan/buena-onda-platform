@@ -1,0 +1,27 @@
+{
+  "slug": "hindi-spanish-1",
+  "title": "Hindi Spanish Series",
+  "speakers": {
+    "teacher": "Maestro Jorge Ambriz",
+    "learner": "Khajan Pandey"
+  },
+  "targetDurationSec": 43,
+  "subtitleLanguages": [],
+  "status": "ready",
+  "rawFootageTarget": "public/hindi-spanish-1/clean-conversation.mp4",
+  "palette": {
+    "backdrop": "#0D121A",
+    "primaryAccent": "#1F9D8B",
+    "secondaryAccent": "#E07A3D",
+    "goldAccent": "#E6A82E",
+    "secondaryText": "#F6D794"
+  },
+  "thumbnails": [],
+  "references": [
+    "public/hindi-spanish-1/references/01-beyond-control.jpg",
+    "public/hindi-spanish-1/references/02-publish-video.jpg",
+    "public/hindi-spanish-1/references/03-no-internet-power.jpg",
+    "public/hindi-spanish-1/references/04-positive-mindset.jpg",
+    "public/hindi-spanish-1/references/05-murphys-law-hindi.jpg"
+  ]
+}

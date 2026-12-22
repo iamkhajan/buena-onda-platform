@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clase de Español · Tijuana (2 Dic 2026) — Guía Visual y Frases Comunes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --surface-soft: #F3EDE3;
+      --ink: #1E2428;
+      --ink-muted: #556068;
+      --border: #E5DDD0;
+
+      --terracotta: #C85A32;
+      --terracotta-soft: #FDF0EB;
+      --teal: #1D6B78;
+      --teal-soft: #EAF5F7;
+      --sage: #387556;
+      --sage-soft: #ECF6F0;
+      --gold: #B97E17;
+      --gold-soft: #FDF6E6;
+      --plum: #6D4C7D;
+      --plum-soft: #F5EFF8;
+
+      --radius: 16px;
+      --shadow: 0 8px 28px rgba(30, 36, 40, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky Top Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 247, 242, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .brand-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--terracotta);
+      box-shadow: 0 0 0 4px var(--terracotta-soft);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink-muted);
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .nav-links a:hover {
+      background: var(--surface-soft);
+      color: var(--ink);
+    }
+
+    /* Layout Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 36px 24px 80px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #FFFFFF 0%, #FDF8F0 65%, #F6ECE1 100%);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 40px 42px;
+      box-shadow: var(--shadow);
+      margin-bottom: 42px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -60px;
+      top: -60px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(200, 90, 50, 0.12) 0%, rgba(200, 90, 50, 0) 70%);
+      pointer-events: none;
+    }
+
+    .hero-badges {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .badge-terracotta { background: var(--terracotta-soft); color: var(--terracotta); }
+    .badge-teal { background: var(--teal-soft); color: var(--teal); }
+    .badge-sage { background: var(--sage-soft); color: var(--sage); }
+
+    h1 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+      line-height: 1.15;
+      margin: 0 0 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-sub {
+      color: var(--ink-muted);
+      font-size: 1.04rem;
+      max-width: 740px;
+      margin: 0 0 24px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat {
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      font-weight: 700;
+    }
+
+    .stat-value {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    /* Section Headings */
+    section {
+      margin-bottom: 52px;
+      scroll-margin-top: 76px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .section-kicker {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--terracotta);
+      margin-bottom: 4px;
+    }
+
+    h2 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .section-desc {
+      color: var(--ink-muted);
+      margin: 6px 0 0;
+      max-width: 720px;
+      font-size: 0.96rem;
+    }
+
+    /* Diagram Cards */
+    .diagram-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .diagram-card svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .diagram-caption {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .svg-clickable {
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .svg-clickable:hover {
+      opacity: 0.88;
+    }
+
+    /* Phrase Controls */
+    .controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 12px 16px;
+      border-radius: 14px;
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .filter-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .study-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--teal);
+      background: var(--teal-soft);
+      color: var(--teal);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .study-toggle.active {
+      background: var(--teal);
+      color: #FFFFFF;
+    }
+
+    /* Phrase Grid */
+    .phrase-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 16px;
+    }
+
+    .phrase-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 4px 16px rgba(30, 36, 40, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .phrase-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+
+    .phrase-card.hidden {
+      display: none;
+    }
+
+    .phrase-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .topic-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .pill-tech { background: var(--teal-soft); color: var(--teal); }
+    .pill-ai { background: var(--plum-soft); color: var(--plum); }
+    .pill-jobs { background: var(--terracotta-soft); color: var(--terracotta); }
+    .pill-life { background: var(--sage-soft); color: var(--sage); }
+
+    .speak-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink-muted);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+
+    .speak-btn:hover {
+      background: var(--terracotta-soft);
+      border-color: var(--terracotta);
+      color: var(--terracotta);
+    }
+
+    .phrase-es {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.16rem;
+      line-height: 1.35;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .phrase-es mark {
+      background: #FDE9D9;
+      color: #8F3718;
+      padding: 1px 5px;
+      border-radius: 5px;
+    }
+
+    .phrase-en {
+      color: var(--ink-muted);
+      font-size: 0.93rem;
+      margin: 0;
+      transition: filter 0.2s ease, opacity 0.2s ease;
+    }
+
+    body.recall-mode .phrase-en {
+      filter: blur(6px);
+      user-select: none;
+      cursor: pointer;
+    }
+
+    body.recall-mode .phrase-en.revealed {
+      filter: none;
+      user-select: auto;
+    }
+
+    .phrase-note {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .phrase-note strong {
+      color: var(--ink);
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.82em;
+      background: var(--surface-soft);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: var(--ink);
+    }
+
+    /* Grammar Traps / Quick Cards */
+    .traps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .trap-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--terracotta);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 4px 14px rgba(30, 36, 40, 0.04);
+    }
+
+    .trap-card.teal { border-top-color: var(--teal); }
+    .trap-card.sage { border-top-color: var(--sage); }
+    .trap-card.gold { border-top-color: var(--gold); }
+
+    .trap-title {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.08rem;
+      margin: 0 0 8px;
+    }
+
+    .trap-compare {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin: 10px 0;
+      font-size: 0.9rem;
+    }
+
+    .chip-ok {
+      background: var(--sage-soft);
+      color: #215239;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .chip-no {
+      background: #FCECEC;
+      color: #9A2B2B;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-weight: 500;
+    }
+
+    .trap-explain {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    /* Vocabulary Bank Table */
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .vocab-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+
+    .vocab-box h3 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.02rem;
+      margin: 0 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .vocab-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.89rem;
+    }
+
+    .vocab-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px dotted #ECE5D8;
+      padding-bottom: 6px;
+    }
+
+    .vocab-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .v-es { font-weight: 700; color: var(--ink); }
+    .v-en { color: var(--ink-muted); text-align: right; }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 28px 16px 40px;
+      color: var(--ink-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      margin-top: 24px;
+    }
+
+    @media (max-width: 680px) {
+      .hero { padding: 26px 22px; }
+      .diagram-card { padding: 14px; }
+      .phrase-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      .topbar, .controls-bar, .speak-btn { display: none !important; }
+      body { background: #FFF; }
+      .hero, .diagram-card, .phrase-card, .trap-card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#inicio">
+        <span class="brand-dot"></span>
+        <span>Español · Tijuana (2 Dic 2026)</span>
+      </a>
+      <nav class="nav-links" aria-label="Secciones">
+        <a href="#mapa-mental">Mapa Mental</a>
+        <a href="#flujo-frases">Cómo Armar Frases</a>
+        <a href="#mapa-verbos">Verbos Clave</a>
+        <a href="#frases">Frases Comunes</a>
+        <a href="#puente-cultural">Tijuana y Alma/Atma</a>
+        <a href="#trampas">Trampas de Clase</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="inicio">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-badges">
+        <span class="badge badge-terracotta">Español Mexicano · Tijuana</span>
+        <span class="badge badge-teal">Nivel Intermedio Conversacional</span>
+        <span class="badge badge-sage">Sesión con Jorge Ambriz · 2 Dic 2026</span>
+      </div>
+      <h1>Guía Visual de Tu Clase de Español</h1>
+      <p class="hero-sub">
+        Basada en los temas reales que conversaron el <strong>2 de diciembre de 2026</strong>: grabación en 4K y audio,
+        inteligencia artificial y filosofía (<em>alma / atma</em>), impacto laboral y mercados globales, e imprevistos cotidianos.
+        Usa los diagramas para visualizar cómo se arman las frases y practica las expresiones en voz alta.
+      </p>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-label">Ejes de la Sesión</div>
+          <div class="stat-value">4 Temas Reales</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Diagramas Visuales</div>
+          <div class="stat-value">4 Mapas y Flujos</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Frases Listas para Usar</div>
+          <div class="stat-value">24 Frases (es-MX)</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Foco Gramatical</div>
+          <div class="stat-value">Subjuntivo · «le» · «se»</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAGRAM 1: MIND MAP -->
+    <section id="mapa-mental">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Diagrama 1 · Mapa Mental</div>
+          <h2>Mapa Mental de la Sesión (2 Dic 2026)</h2>
+          <p class="section-desc">
+            Los cuatro grandes temas de tu clase conectados con sus palabras ancla en español. Haz clic en cualquier bloque para filtrar sus frases abajo.
+          </p>
+        </div>
+      </div>
+
+      <div class="diagram-card">
+        <svg viewBox="0 0 960 520" role="img" aria-label="Mapa mental con los cuatro temas de la clase de español">
+          <defs>
+            <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+              <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1E2428" flood-opacity="0.07" />
+            </filter>
+          </defs>
+
+          <!-- Connecting Curves -->
+          <path d="M 385 242 C 350 242, 355 118, 320 118" fill="none" stroke="#1D6B78" stroke-width="3" stroke-dasharray="6 4" />
+          <path d="M 575 242 C 610 242, 605 118, 640 118" fill="none" stroke="#6D4C7D" stroke-width="3" stroke-dasharray="6 4" />
+          <path d="M 385 278 C 350 278, 355 402, 320 402" fill="none" stroke="#C85A32" stroke-width="3" stroke-dasharray="6 4" />
+          <path d="M 575 278 C 610 278, 605 402, 640 402" fill="none" stroke="#387556" stroke-width="3" stroke-dasharray="6 4" />
+
+          <!-- Connector Dots -->
+          <circle cx="320" cy="118" r="5" fill="#1D6B78" />
+          <circle cx="640" cy="118" r="5" fill="#6D4C7D" />
+          <circle cx="320" cy="402" r="5" fill="#C85A32" />
+          <circle cx="640" cy="402" r="5" fill="#387556" />
+
+          <!-- Center Hub -->
+          <g filter="url(#softShadow)">
+            <rect x="385" y="212" width="190" height="96" rx="22" fill="#1E2428" />
+            <text x="480" y="248" text-anchor="middle" fill="#FAF7F2" font-family="Fraunces, Georgia, serif" font-size="18" font-weight="700">Clase de Español</text>
+            <text x="480" y="272" text-anchor="middle" fill="#E8B89A" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="600">Tijuana · 2 Dic 2026</text>
+            <text x="480" y="292" text-anchor="middle" fill="#A9B4BC" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Khajan &amp; Jorge Ambriz</text>
+          </g>
+
+          <!-- Branch 1: Tech & Recording (Top-Left) -->
+          <g class="svg-clickable" onclick="jumpToTopic('tech')" filter="url(#softShadow)">
+            <rect x="20" y="22" width="300" height="192" rx="18" fill="#EAF5F7" stroke="#1D6B78" stroke-width="2" />
+            <rect x="20" y="22" width="300" height="42" rx="18" fill="#1D6B78" />
+            <rect x="20" y="46" width="300" height="18" fill="#1D6B78" />
+            <text x="38" y="49" fill="#FFFFFF" font-family="Fraunces, Georgia, serif" font-size="15.5" font-weight="700">1. Grabación, Audio y Tech</text>
+
+            <text x="38" y="88" fill="#1E2428" font-size="12.5" font-weight="700">• Plantilla 4K: <tspan fill="#3E4B52" font-weight="500">ahorrar tiempo</tspan></text>
+            <text x="38" y="114" fill="#1E2428" font-size="12.5" font-weight="700">• Micrófono: <tspan fill="#3E4B52" font-weight="500">subirle / bajarle</tspan></text>
+            <text x="38" y="140" fill="#1E2428" font-size="12.5" font-weight="700">• Contacto visual: <tspan fill="#3E4B52" font-weight="500">ver a cámara</tspan></text>
+            <text x="38" y="166" fill="#1E2428" font-size="12.5" font-weight="700">• Archivos: <tspan fill="#3E4B52" font-weight="500">estar a punto de subir</tspan></text>
+
+            <text x="38" y="196" fill="#1D6B78" font-size="11.5" font-weight="700">Ver frases de tecnología →</text>
+          </g>
+
+          <!-- Branch 2: AI & Philosophy (Top-Right) -->
+          <g class="svg-clickable" onclick="jumpToTopic('ai')" filter="url(#softShadow)">
+            <rect x="640" y="22" width="300" height="192" rx="18" fill="#F5EFF8" stroke="#6D4C7D" stroke-width="2" />
+            <rect x="640" y="22" width="300" height="42" rx="18" fill="#6D4C7D" />
+            <rect x="640" y="46" width="300" height="18" fill="#6D4C7D" />
+            <text x="658" y="49" fill="#FFFFFF" font-family="Fraunces, Georgia, serif" font-size="15.5" font-weight="700">2. IA, Filosofía y Ética</text>
+
+            <text x="658" y="88" fill="#1E2428" font-size="12.5" font-weight="700">• El alma / Atma: <tspan fill="#3E4B52" font-weight="500">conciencia</tspan></text>
+            <text x="658" y="114" fill="#1E2428" font-size="12.5" font-weight="700">• Ética e internet: <tspan fill="#3E4B52" font-weight="500">tener cuidado</tspan></text>
+            <text x="658" y="140" fill="#1E2428" font-size="12.5" font-weight="700">• Máquinas: <tspan fill="#3E4B52" font-weight="500">vs. mente humana</tspan></text>
+            <text x="658" y="166" fill="#1E2428" font-size="12.5" font-weight="700">• Referentes: <tspan fill="#3E4B52" font-weight="500">el papa, los gurús</tspan></text>
+
+            <text x="658" y="196" fill="#6D4C7D" font-size="11.5" font-weight="700">Ver frases de IA y filosofía →</text>
+          </g>
+
+          <!-- Branch 3: Economy & AI Jobs (Bottom-Left) -->
+          <g class="svg-clickable" onclick="jumpToTopic('jobs')" filter="url(#softShadow)">
+            <rect x="20" y="306" width="300" height="192" rx="18" fill="#FDF0EB" stroke="#C85A32" stroke-width="2" />
+            <rect x="20" y="306" width="300" height="42" rx="18" fill="#C85A32" />
+            <rect x="20" y="330" width="300" height="18" fill="#C85A32" />
+            <text x="38" y="333" fill="#FFFFFF" font-family="Fraunces, Georgia, serif" font-size="15.5" font-weight="700">3. Economía, Reglas y Empleo</text>
+
+            <text x="38" y="372" fill="#1E2428" font-size="12.5" font-weight="700">• Empleo: <tspan fill="#3E4B52" font-weight="500">riesgo de perder trabajo</tspan></text>
+            <text x="38" y="398" fill="#1E2428" font-size="12.5" font-weight="700">• Manufactura: <tspan fill="#3E4B52" font-weight="500">China e India</tspan></text>
+            <text x="38" y="424" fill="#1E2428" font-size="12.5" font-weight="700">• Políticas: <tspan fill="#3E4B52" font-weight="500">Spotify, Australia</tspan></text>
+            <text x="38" y="450" fill="#1E2428" font-size="12.5" font-weight="700">• Código abierto: <tspan fill="#3E4B52" font-weight="500">modelos IA</tspan></text>
+
+            <text x="38" y="480" fill="#C85A32" font-size="11.5" font-weight="700">Ver frases de empleo y economía →</text>
+          </g>
+
+          <!-- Branch 4: Everyday & Tijuana (Bottom-Right) -->
+          <g class="svg-clickable" onclick="jumpToTopic('life')" filter="url(#softShadow)">
+            <rect x="640" y="306" width="300" height="192" rx="18" fill="#ECF6F0" stroke="#387556" stroke-width="2" />
+            <rect x="640" y="306" width="300" height="42" rx="18" fill="#387556" />
+            <rect x="640" y="330" width="300" height="18" fill="#387556" />
+            <text x="658" y="333" fill="#FFFFFF" font-family="Fraunces, Georgia, serif" font-size="15.5" font-weight="700">4. Imprevistos y Tijuana</text>
+
+            <text x="658" y="372" fill="#1E2428" font-size="12.5" font-weight="700">• Interrupción: <tspan fill="#3E4B52" font-weight="500">paquete Amazon</tspan></text>
+            <text x="658" y="398" fill="#1E2428" font-size="12.5" font-weight="700">• Electricidad: <tspan fill="#3E4B52" font-weight="500">luces parpadean</tspan></text>
+            <text x="658" y="424" fill="#1E2428" font-size="12.5" font-weight="700">• Los Ángeles: <tspan fill="#3E4B52" font-weight="500">inundación y techo</tspan></text>
+            <text x="658" y="450" fill="#1E2428" font-size="12.5" font-weight="700">• Actitud: <tspan fill="#3E4B52" font-weight="500">hacerse cargo</tspan></text>
+
+            <text x="658" y="480" fill="#387556" font-size="11.5" font-weight="700">Ver frases cotidianas →</text>
+          </g>
+        </svg>
+        <div class="diagram-caption">
+          <span><strong>Tip de estudio:</strong> Intenta resumir en voz alta un tema del mapa durante 30 segundos sin leer las notas.</span>
+          <span>Haz clic en cualquier tarjeta del mapa para filtrar las frases.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAGRAM 2: SENTENCE-BUILDING FLOWCHART -->
+    <section id="flujo-frases">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Diagrama 2 · Flujo de Decisión Gramatical</div>
+          <h2>Cómo Armar Frases de Opinión, Preocupación y Acción</h2>
+          <p class="section-desc">
+            En nivel intermedio, la clave para debatir sobre IA, trabajo o tecnología es saber si tu frase pide <strong>Indicativo</strong>, <strong>Subjuntivo</strong> o <strong>Infinitivo</strong>.
+          </p>
+        </div>
+      </div>
+
+      <div class="diagram-card">
+        <svg viewBox="0 0 960 475" role="img" aria-label="Diagrama de flujo para elegir entre indicativo, subjuntivo e infinitivo">
+          <defs>
+            <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D6B78" />
+            </marker>
+            <marker id="arrowTerra" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#C85A32" />
+            </marker>
+            <marker id="arrowSage" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#387556" />
+            </marker>
+          </defs>
+
+          <!-- Start Box -->
+          <rect x="295" y="12" width="370" height="58" rx="14" fill="#1E2428" />
+          <text x="480" y="38" text-anchor="middle" fill="#FFFFFF" font-family="Fraunces, Georgia, serif" font-size="16" font-weight="700">¿Qué quieres expresar en la plática?</text>
+          <text x="480" y="57" text-anchor="middle" fill="#D2CCC2" font-size="11.5">Elige tu intención → sigue la flecha</text>
+
+          <!-- Branching Arrows from Start -->
+          <path d="M 380 70 L 380 92 L 162 92 L 162 114" fill="none" stroke="#1D6B78" stroke-width="2.5" marker-end="url(#arrowTeal)" />
+          <path d="M 480 70 L 480 114" fill="none" stroke="#C85A32" stroke-width="2.5" marker-end="url(#arrowTerra)" />
+          <path d="M 580 70 L 580 92 L 798 92 L 798 114" fill="none" stroke="#387556" stroke-width="2.5" marker-end="url(#arrowSage)" />
+
+          <!-- COLUMN 1: INDICATIVO -->
+          <g>
+            <rect x="20" y="118" width="285" height="90" rx="14" fill="#EAF5F7" stroke="#1D6B78" stroke-width="1.8" />
+            <text x="162" y="142" text-anchor="middle" fill="#1D6B78" font-size="12" font-weight="700">HECHO U OPINIÓN DIRECTA</text>
+            <text x="162" y="166" text-anchor="middle" fill="#1E2428" font-size="13.5" font-weight="600">Creo que...</text>
+            <text x="162" y="185" text-anchor="middle" fill="#1E2428" font-size="13.5" font-weight="600">Pienso que... / Es obvio que...</text>
+
+            <line x1="162" y1="208" x2="162" y2="232" stroke="#1D6B78" stroke-width="2.5" marker-end="url(#arrowTeal)" />
+
+            <rect x="62" y="236" width="200" height="44" rx="22" fill="#1D6B78" />
+            <text x="162" y="263" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="700">+ INDICATIVO</text>
+
+            <line x1="162" y1="280" x2="162" y2="304" stroke="#1D6B78" stroke-width="2.5" marker-end="url(#arrowTeal)" />
+
+            <rect x="20" y="308" width="285" height="150" rx="14" fill="#FFFFFF" stroke="#B6D7DD" stroke-width="1.6" />
+            <text x="36" y="332" fill="#1D6B78" font-size="11.5" font-weight="700">EJEMPLOS DE TU CLASE</text>
+            <text x="36" y="358" fill="#1E2428" font-size="13" font-weight="600">«Creo que hay un problema</text>
+            <text x="36" y="376" fill="#1E2428" font-size="13" font-weight="600">con el micrófono.»</text>
+            <line x1="36" y1="392" x2="288" y2="392" stroke="#ECE5D8" stroke-width="1" />
+            <text x="36" y="414" fill="#1E2428" font-size="13" font-weight="600">«Pienso que la IA <tspan fill="#1D6B78" font-weight="700">cambia</tspan></text>
+            <text x="36" y="432" fill="#1E2428" font-size="13" font-weight="600">las reglas del mercado.»</text>
+          </g>
+
+          <!-- COLUMN 2: SUBJUNTIVO -->
+          <g>
+            <rect x="337" y="118" width="286" height="90" rx="14" fill="#FDF0EB" stroke="#C85A32" stroke-width="1.8" />
+            <text x="480" y="142" text-anchor="middle" fill="#C85A32" font-size="12" font-weight="700">PREOCUPACIÓN, DUDA O CONSEJO</text>
+            <text x="480" y="166" text-anchor="middle" fill="#1E2428" font-size="13.5" font-weight="600">Me preocupa que...</text>
+            <text x="480" y="185" text-anchor="middle" fill="#1E2428" font-size="13.5" font-weight="600">Es importante que... / No creo que...</text>
+
+            <line x1="480" y1="208" x2="480" y2="232" stroke="#C85A32" stroke-width="2.5" marker-end="url(#arrowTerra)" />
+
+            <rect x="380" y="236" width="200" height="44" rx="22" fill="#C85A32" />
+            <text x="480" y="263" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="700">+ SUBJUNTIVO</text>
+
+            <line x1="480" y1="280" x2="480" y2="304" stroke="#C85A32" stroke-width="2.5" marker-end="url(#arrowTerra)" />
+
+            <rect x="337" y="308" width="286" height="150" rx="14" fill="#FFFFFF" stroke="#ECC3B3" stroke-width="1.6" />
+            <text x="353" y="332" fill="#C85A32" font-size="11.5" font-weight="700">EJEMPLOS DE TU CLASE</text>
+            <text x="353" y="358" fill="#1E2428" font-size="13" font-weight="600">«Me preocupa que la IA <tspan fill="#C85A32" font-weight="700">quite</tspan></text>
+            <text x="353" y="376" fill="#1E2428" font-size="13" font-weight="600">muchos empleos.»</text>
+            <line x1="353" y1="392" x2="607" y2="392" stroke="#ECE5D8" stroke-width="1" />
+            <text x="353" y="414" fill="#1E2428" font-size="13" font-weight="600">«Es clave que <tspan fill="#C85A32" font-weight="700">existan</tspan> reglas</text>
+            <text x="353" y="432" fill="#1E2428" font-size="13" font-weight="600">éticas en cada país.»</text>
+          </g>
+
+          <!-- COLUMN 3: INFINITIVO -->
+          <g>
+            <rect x="655" y="118" width="285" height="90" rx="14" fill="#ECF6F0" stroke="#387556" stroke-width="1.8" />
+            <text x="798" y="142" text-anchor="middle" fill="#387556" font-size="12" font-weight="700">META, OBLIGACIÓN O INMINENCIA</text>
+            <text x="798" y="166" text-anchor="middle" fill="#1E2428" font-size="13.5" font-weight="600">Hay que... / Para...</text>
+            <text x="798" y="185" text-anchor="middle" fill="#1E2428" font-size="13.5" font-weight="600">Estar a punto de... / Correr riesgo de...</text>
+
+            <line x1="798" y1="208" x2="798" y2="232" stroke="#387556" stroke-width="2.5" marker-end="url(#arrowSage)" />
+
+            <rect x="698" y="236" width="200" height="44" rx="22" fill="#387556" />
+            <text x="798" y="263" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="700">+ INFINITIVO</text>
+
+            <line x1="798" y1="280" x2="798" y2="304" stroke="#387556" stroke-width="2.5" marker-end="url(#arrowSage)" />
+
+            <rect x="655" y="308" width="285" height="150" rx="14" fill="#FFFFFF" stroke="#BCDAC9" stroke-width="1.6" />
+            <text x="671" y="332" fill="#387556" font-size="11.5" font-weight="700">EJEMPLOS DE TU CLASE</text>
+            <text x="671" y="358" fill="#1E2428" font-size="13" font-weight="600">«Estoy a punto de <tspan fill="#387556" font-weight="700">subir</tspan></text>
+            <text x="671" y="376" fill="#1E2428" font-size="13" font-weight="600">los archivos.»</text>
+            <line x1="671" y1="392" x2="924" y2="392" stroke="#ECE5D8" stroke-width="1" />
+            <text x="671" y="414" fill="#1E2428" font-size="13" font-weight="600">«Hay que <tspan fill="#387556" font-weight="700">grabar</tspan> en 4K para</text>
+            <text x="671" y="432" fill="#1E2428" font-size="13" font-weight="600"><tspan fill="#387556" font-weight="700">ahorrar</tspan> tiempo de edición.»</text>
+          </g>
+        </svg>
+        <div class="diagram-caption">
+          <span><strong>Truco rápido:</strong> Si hay <em>emoción/preocupación + que + otro sujeto</em> → cambia la vocal final del verbo (<em>quitar → quite</em>, <em>existir → existan</em>).</span>
+          <span>Si no hay «que» (<em>hay que</em>, <em>para</em>) → verbo en infinitivo.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAGRAM 3: VERB MECHANICS MAP -->
+    <section id="mapa-verbos">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Diagrama 3 · Mapa de Verbos Clave</div>
+          <h2>Dos Mecánicas Muy Mexicanas de Esta Clase</h2>
+          <p class="section-desc">
+            A la izquierda: cómo el pronombre <strong>«le»</strong> cambia el sentido de <em>subir / bajar</em> en México.
+            A la derecha: el <strong>«se» accidental</strong> para contar imprevistos (el techo, las luces, el internet).
+          </p>
+        </div>
+      </div>
+
+      <div class="diagram-card">
+        <svg viewBox="0 0 960 365" role="img" aria-label="Diagrama comparando subir vs subirle y el se accidental">
+          <defs>
+            <marker id="arrowTeal3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D6B78" />
+            </marker>
+            <marker id="arrowTerra3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#C85A32" />
+            </marker>
+          </defs>
+          <!-- LEFT PANEL: SUBIR vs SUBIRLE -->
+          <rect x="12" y="12" width="456" height="340" rx="18" fill="#FAF7F2" stroke="#E5DDD0" stroke-width="1.6" />
+          <text x="34" y="44" fill="#1D6B78" font-family="Fraunces, Georgia, serif" font-size="17" font-weight="700">A. «Subir» vs. «Subirle» (Audio y Tech)</text>
+          <text x="34" y="65" fill="#556068" font-size="12.5">En México usamos «le» cuando ajustamos un nivel o intensidad.</text>
+
+          <!-- Subir box -->
+          <rect x="34" y="88" width="132" height="74" rx="12" fill="#1D6B78" />
+          <text x="100" y="120" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="700">subir + cosa</text>
+          <text x="100" y="142" text-anchor="middle" fill="#CFEAEF" font-size="11.5">(upload / carry up)</text>
+
+          <path d="M 166 125 L 198 125" stroke="#1D6B78" stroke-width="2.5" marker-end="url(#arrowTeal3)" />
+
+          <rect x="204" y="88" width="242" height="74" rx="12" fill="#FFFFFF" stroke="#B6D7DD" stroke-width="1.5" />
+          <text x="218" y="114" fill="#1E2428" font-size="13" font-weight="700">Subir los archivos</text>
+          <text x="218" y="134" fill="#556068" font-size="12">Upload the files to the cloud</text>
+          <text x="218" y="152" fill="#1D6B78" font-size="11.5" font-weight="600">Sin «le»: mueves el archivo completo</text>
+
+          <!-- Subirle / Bajarle box -->
+          <rect x="34" y="182" width="132" height="82" rx="12" fill="#C85A32" />
+          <text x="100" y="211" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="700">subirle a...</text>
+          <text x="100" y="232" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="700">bajarle a...</text>
+          <text x="100" y="252" text-anchor="middle" fill="#FDE0D4" font-size="11">(turn up / down)</text>
+
+          <path d="M 166 223 L 198 223" stroke="#C85A32" stroke-width="2.5" marker-end="url(#arrowTerra3)" />
+
+          <rect x="204" y="182" width="242" height="82" rx="12" fill="#FFFFFF" stroke="#ECC3B3" stroke-width="1.5" />
+          <text x="218" y="206" fill="#1E2428" font-size="13" font-weight="700">¿Le subo al micrófono?</text>
+          <text x="218" y="226" fill="#1E2428" font-size="13" font-weight="700">Bájale tantito al volumen.</text>
+          <text x="218" y="249" fill="#C85A32" font-size="11.5" font-weight="600">Con «le + al»: ajustas nivel/perilla</text>
+
+          <!-- Bonus Pill -->
+          <rect x="34" y="284" width="412" height="48" rx="10" fill="#EAF5F7" />
+          <text x="48" y="305" fill="#1D6B78" font-size="12" font-weight="700">También funciona en MX para velocidad o estrés:</text>
+          <text x="48" y="322" fill="#1E2428" font-size="12">«Bájale al ritmo» (slow down) · «Échale ganas» (keep at it!)</text>
+
+          <!-- RIGHT PANEL: ACCIDENTAL SE -->
+          <rect x="492" y="12" width="456" height="340" rx="18" fill="#FAF7F2" stroke="#E5DDD0" stroke-width="1.6" />
+          <text x="514" y="44" fill="#387556" font-family="Fraunces, Georgia, serif" font-size="17" font-weight="700">B. El «Se» Accidental (Imprevistos)</text>
+          <text x="514" y="65" fill="#556068" font-size="12.5">Usamos «se» cuando algo pasa de repente o sin intención.</text>
+
+          <!-- Formula Banner -->
+          <rect x="514" y="84" width="412" height="44" rx="10" fill="#387556" />
+          <text x="720" y="111" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="700">SE  +  verbo (3ª persona)  +  lo que pasó</text>
+
+          <!-- Example 1 -->
+          <rect x="514" y="144" width="412" height="54" rx="12" fill="#FFFFFF" stroke="#BCDAC9" stroke-width="1.5" />
+          <text x="530" y="167" fill="#1E2428" font-size="13" font-weight="600"><tspan fill="#387556" font-weight="700">Se cayó</tspan> un techo / Alguien <tspan fill="#387556" font-weight="700">se cayó</tspan> del techo.</text>
+          <text x="530" y="187" fill="#556068" font-size="12">A roof collapsed / Someone fell off the roof (accidente).</text>
+
+          <!-- Example 2 -->
+          <rect x="514" y="210" width="412" height="54" rx="12" fill="#FFFFFF" stroke="#BCDAC9" stroke-width="1.5" />
+          <text x="530" y="233" fill="#1E2428" font-size="13" font-weight="600"><tspan fill="#387556" font-weight="700">Se fue</tspan> la luz / <tspan fill="#387556" font-weight="700">Se fue</tspan> el internet.</text>
+          <text x="530" y="253" fill="#556068" font-size="12">The power went out / The internet dropped (luces parpadeando).</text>
+
+          <!-- Example 3 -->
+          <rect x="514" y="276" width="412" height="56" rx="12" fill="#ECF6F0" />
+          <text x="530" y="299" fill="#1E2428" font-size="13" font-weight="600"><tspan fill="#387556" font-weight="700">Se me olvidó</tspan> grabar en 4K · <tspan fill="#387556" font-weight="700">Se trabó</tspan> el software.</text>
+          <text x="530" y="319" fill="#556068" font-size="12">I forgot to record in 4K · The software froze (sin querer).</text>
+        </svg>
+        <div class="diagram-caption">
+          <span><strong>Recuerda:</strong> «Se trabó» es la palabra favorita en México cuando una compu o app se congela.</span>
+          <span>Nota el contraste: <em>caer</em> (acción física) vs. <em>caerse</em> (caída inesperada).</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMMON PHRASES SECTION -->
+    <section id="frases">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Práctica Conversacional</div>
+          <h2>24 Frases Comunes de Tu Clase (Español de México)</h2>
+          <p class="section-desc">
+            Frases naturales para hablar de los mismos temas con Jorge en futuras sesiones. Activa el <strong>Modo Recuerdo</strong> para ocultar el inglés y probar tu memoria, o haz clic en <strong>Escuchar</strong>.
+          </p>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="filter-group" role="tablist" aria-label="Filtrar frases por tema">
+          <button class="filter-btn active" data-filter="all">Todas (24)</button>
+          <button class="filter-btn" data-filter="tech">Grabación y Tech (6)</button>
+          <button class="filter-btn" data-filter="ai">IA y Filosofía (6)</button>
+          <button class="filter-btn" data-filter="jobs">Economía y Empleo (6)</button>
+          <button class="filter-btn" data-filter="life">Imprevistos y Tijuana (6)</button>
+        </div>
+        <button class="study-toggle" id="recallToggle" type="button">
+          <span>Modo Recuerdo: Ocultar Inglés</span>
+        </button>
+      </div>
+
+      <div class="phrase-grid" id="phraseGrid">
+        <!-- TECH (6) -->
+        <article class="phrase-card" data-topic="tech">
+          <div class="phrase-top">
+            <span class="topic-pill pill-tech">Grabación y Tech</span>
+            <button class="speak-btn" type="button" data-speak="Estoy a punto de subir los archivos.">🔊 Escuchar</button>
+          </div>
+          <p class="phrase-es">Estoy <mark>a punto de subir</mark> los archivos.</p>
+          <p class="phrase-en">I'm about to upload the files.</p>
+          <div class="phrase-note"><strong>Patrón:</strong> <span class="mono">estar a punto de + infinitivo</span> = "to be about to".</div>
+        </article>
+
+        <article class="phrase-card" data-topic="tech">
+          <div class="phrase-top">
+            <span class="topic-pill pill-tech">Grabación y Tech</span>
+            <button class="speak-btn" type="button" data-speak="¿Se escucha bien mi micrófono o le subo al volumen?">🔊 Escuchar</button>
+          </div>
+          <p class="phrase-es">¿Se escucha bien mi micrófono o <mark>le subo al volumen</mark>?</p>
+          <p class="phrase-en">Does my mic sound good, or should I turn up the volume?</p>
+          <div class="phrase-note"><strong>MX natural:</strong> <span class="mono">¿Se escucha bien?</span> suena más natural que "¿Me oyes bien?" en llamadas.</div>
+        </article>
+
+        <article class="phrase-card" data-topic="tech">
+          <div class="phrase-top">
+            <span class="topic-pill pill-tech">Grabación y Tech</span>
+            <button class="speak-btn" type="button" data-speak="Hay que grabar en 4K con la plantilla para ahorrar tiempo de edición.">🔊 Escuchar</button>
+          </div>
+          <p class="phrase-es"><mark>Hay que grabar</mark> en 4K con la plantilla <mark>para ahorrar</mark> tiempo de edición.</p>
+          <p class="phrase-en">We need to record in 4K with the template to save editing time.</p>
+          <div class="phrase-note"><strong>Vocabulario:</strong> <em>plantilla</em> = template · <em>ahorrar tiempo</em> = to save time.</div>
+        </article>
+
+        <article class="phrase-card" data-topic="tech">
+          <div class="phrase-top">
+            <span class="topic-pill pill-tech">Grabación y Tech</span>
+            <button class="speak-btn" type="button" data-speak="Editar la grabación anterior nos tomó muchísimo tiempo.">🔊 Escuchar</button>
+          </div>
+          <p class="phrase-es">Editar la grabación anterior <mark>nos tomó muchísimo tiempo</mark>.</p>
+          <p class="phrase-en">Editing the previous recording took us a ton of time.</p>
+          <div class="phrase-note"><strong>También sirve:</strong> <span class="mono">nos llevó mucho tiempo</span> (equivalente y muy común).</div>
+        </article>
+
+        <article class="phrase-card" data-topic="tech">
+          <div class="phrase-top">
+            <span class="topic-pill pill-tech">Grabación y Tech</span>
+            <button class="speak-btn" type="button" data-speak="Acuérdate de mantener contacto visual con la cámara.">🔊 Escuchar</button>
+          </div>
+          <p class="phrase-es"><mark>Acuérdate de</mark> mantener contacto visual con la cámara.</p>
+          <p class="phrase-en">Remember to keep eye contact with the camera.</p>
+          <div class="phrase-note"><strong>Ojo:</strong> <span class="mono">acordarse de</span> siempre lleva <strong>de</strong> (diferente de <em>recordar</em>, que no lleva <em>de</em>).</div>
+        </article>
+
+        <article class="phrase-card" data-topic="tech">
+          <div class="phrase-top">
+            <span class="topic-pill pill-tech">Grabación y Tech</span>
+            <button class="speak-btn" type="button" data-speak="Tuvimos unas broncas con el software y la batería de respaldo.">🔊 Escuchar</button>
+          </div>
+          <p class="phrase-es">Tuvimos <mark>unas broncas</mark> con el software y la batería de respaldo.</p>
+          <p class="phrase-en">We had some trouble with the software and the backup battery (UPS).</p>
+          <div class="phrase-note"><strong>Español de México:</strong> <em>broncas</em> = problems / headaches (conversacional).</div>
+        </article>
+
+        <!-- AI & PHILOSOPHY (6) -->
+        <article class="phrase-card" data-topic="ai">
+          <div class="phrase-top">
+            <span class="topic-pill pill-ai">IA y Filosofía</span>
+            <button class="speak-btn" type="button" data-speak="Hay que tener mucho cuidado con lo que hacemos en internet y con la inteligencia artificial.">🔊 Escuchar</button>
+          </div>
+          <p class="phrase-es">Hay que <mark>tener mucho cuidado</mark> con lo que hacemos en internet y con la IA.</p>
+          <p class="phrase-en">You have to be very careful with what we do online and with AI.</p>
+          <div class="phrase-note"><strong>Patrón clave:</strong> <span class="mono">lo que + verbo</span> = "what / the things that".</div>
+        </article>
+
+        <article class="phrase-card" data-topic="ai">
+          <div class="phrase-top">
+            <span class="topic-pill pill-ai">IA y Filosofía</span>
+            <button class="speak-btn" type="button" data-speak="La conciencia humana es muy distinta a la inteligencia de las máquinas.">🔊 Escuchar</button>
+          </div>
+          <p class="phrase-es">La <mark>conciencia humana</mark> es muy distinta a la inteligencia de las máquinas.</p>
+          <p class="phrase-en">Human consciousness is very different from machine intelligence.</p>
+          <div class="phrase-note"><strong>Conector útil:</strong> <span class="mono">distinto a / diferente de</span> para contrastar ideas.</div>
+        </article>
+
+        <article class="phrase-card" data-topic="ai">
+          <div class="phrase-top">
+            <span class="topic-pill pill-ai">IA y Filosofía</span>
+            <button class="speak-btn" type="button" data-speak="En español decimos el alma, y me recuerda mucho al concepto de atma.">🔊 Escuchar</button>
+          </div>
+          <p class="phrase-es">En español decimos <mark>«el alma»</mark>, y me recuerda mucho al concepto de «atma».</p>
+          <p class="phrase-en">In Spanish we say "el alma", and it really reminds me of the concept of "atma".</p>
+          <div class="phrase-note"><strong>Truco de género:</strong> Es femenino (<em>el alma humana / las almas</em>), pero usa <strong>el</strong> en singular.</div>
+        </article>
+
+        <article class="phrase-card" data-topic="ai">
+          <div class="phrase-top">
+            <span class="topic-pill pill-ai">IA y Filosofía</span>
+            <button class="speak-btn" type="button" data-speak="Desde un punto de vista ético, este tema da mucho en qué pensar.">🔊 Escuchar</button>
+          </div>
+          <p class="phrase-es"><mark>Desde un punto de vista ético</mark>, este tema <mark>da mucho en qué pensar</mark>.</p>
+          <p class="phrase-en">From an ethical point of view, this topic gives a lot to think about.</p>
+          <div class="phrase-note"><strong>Expresión elegante:</strong> <span class="mono">dar en qué pensar</span> = to be food for thought.</div>
+        </article>
+
+        <article class="phrase-card" data-topic="ai">
+          <div class="phrase-top">
+            <span class="topic-pill pill-ai">IA y Filosofía</span>
+            <button class="speak-btn" type="button" data-speak="¿Hasta qué punto puede una máquina imitar el pensamiento humano?">🔊 Escuchar</button>
+          </div>
+          <p class="phrase-es"><mark>¿Hasta qué punto</mark> puede una máquina imitar el pensamiento humano?</p>
+          <p class="phrase-en">To what extent can a machine imitate human thought?</p>
+          <div class="phrase-note"><strong>Para debatir:</strong> <span class="mono">¿Hasta qué punto...?</span> abre preguntas profundas de forma muy natural.</div>
+        </article>
+
+        <article class="phrase-card" data-topic="ai">
+          <div class="phrase-top">
+            <span class="topic-pill pill-ai">IA y Filosofía</span>
+            <button class="speak-btn" type="button" data-speak="No es solo un tema técnico; también tiene un lado filosófico.">🔊 Escuchar</button>
+          </div>
+          <p class="phrase-es"><mark>No es solo</mark> un tema técnico; también tiene un lado filosófico.</p>
+          <p class="phrase-en">It's not just a technical topic; it also has a philosophical side.</p>
+          <div class="phrase-note"><strong>Estructura:</strong> <span class="mono">No es solo X; también...</span> ayuda a matizar tus argumentos.</div>
+        </article>
+
+        <!-- ECONOMY & JOBS (6) -->
+        <article class="phrase-card" data-topic="jobs">
+          <div class="phrase-top">
+            <span class="topic-pill pill-jobs">Economía y Empleo</span>
+            <button class="speak-btn" type="button" data-speak="Me preocupa mucho que la inteligencia artificial quite empleos.">🔊 Escuchar</button>
+          </div>
+          <p class="phrase-es"><mark>Me preocupa mucho que</mark> la inteligencia artificial <mark>quite</mark> empleos.</p>
+          <p class="phrase-en">I'm very worried that artificial intelligence will take away jobs.</p>
+          <div class="phrase-note"><strong>Subjuntivo:</strong> Emoción + <em>que</em> dispara el subjuntivo (<span class="mono">quitar → quite</span>).</div>
+        </article>
+
+        <article class="phrase-card" data-topic="jobs">
+          <div class="phrase-top">
+            <span class="topic-pill pill-jobs">Economía y Empleo</span>
+            <button class="speak-btn" type="button" data-speak="Mucha gente corre el riesgo de perder su trabajo con los nuevos modelos de lenguaje.">🔊 Escuchar</button>
+          </div>
+          <p class="phrase-es">Mucha gente <mark>corre el riesgo de perder</mark> su trabajo con los nuevos modelos.</p>
+          <p class="phrase-en">Many people run the risk of losing their job with the new models.</p>
+          <div class="phrase-note"><strong>Colocación:</strong> <span class="mono">correr el riesgo de + infinitivo</span> = to run the risk of.</div>
+        </article>
+
+        <article class="phrase-card" data-topic="jobs">
+          <div class="phrase-top">
+            <span class="topic-pill pill-jobs">Economía y Empleo</span>
+            <button class="speak-btn" type="button" data-speak="Durante las revoluciones industriales, la manufactura se desplazó hacia China e India.">🔊 Escuchar</button>
+          </div>
+          <p class="phrase-es">Durante las revoluciones industriales, la manufactura se desplazó hacia <mark>China e India</mark>.</p>
+          <p class="phrase-en">During the industrial revolutions, manufacturing shifted toward China and India.</p>
+          <div class="phrase-note"><strong>Regla de sonido:</strong> <span class="mono">y → e</span> antes de palabras que empiezan con sonido <em>i / hi</em> (<em>China e India</em>).</div>
+        </article>
+
+        <article class="phrase-card" data-topic="jobs">
+          <div class="phrase-top">
+            <span class="topic-pill pill-jobs">Economía y Empleo</span>
+            <button class="speak-btn" type="button" data-speak="Cada país establece sus propias políticas editoriales y reglas de venta.">🔊 Escuchar</button>
+          </div>
+          <p class="phrase-es">Cada país <mark>establece sus propias políticas</mark> editoriales y reglas de venta.</p>
+          <p class="phrase-en">Each country establishes its own editorial policies and sales rules.</p>
+          <div class="phrase-note"><strong>Ojo falso amigo:</strong> <em>política</em> significa tanto "politics" como "policy" (en plural: <em>políticas</em>).</div>
+        </article>
+
+        <article class="phrase-card" data-topic="jobs">
+          <div class="phrase-top">
+            <span class="topic-pill pill-jobs">Economía y Empleo</span>
+            <button class="speak-btn" type="button" data-speak="En plataformas como Spotify, las reglas cambian según el país.">🔊 Escuchar</button>
+          </div>
+          <p class="phrase-es">En plataformas como Spotify, las reglas cambian <mark>según el país</mark>.</p>
+          <p class="phrase-en">On platforms like Spotify, the rules change depending on the country.</p>
+          <div class="phrase-note"><strong>Atajo:</strong> <span class="mono">según + sustantivo</span> equivale a "depending on" en una sola palabra.</div>
+        </article>
+
+        <article class="phrase-card" data-topic="jobs">
+          <div class="phrase-top">
+            <span class="topic-pill pill-jobs">Economía y Empleo</span>
+            <button class="speak-btn" type="button" data-speak="La inteligencia artificial de código abierto está cambiando las reglas del juego.">🔊 Escuchar</button>
+          </div>
+          <p class="phrase-es">La IA de <mark>código abierto</mark> está cambiando las reglas del juego.</p>
+          <p class="phrase-en">Open-source AI is changing the rules of the game.</p>
+          <div class="phrase-note"><strong>Vocabulario tech:</strong> <em>código abierto</em> = open source · <em>destilación de modelos</em> = model distillation.</div>
+        </article>
+
+        <!-- EVERYDAY & TIJUANA (6) -->
+        <article class="phrase-card" data-topic="life">
+          <div class="phrase-top">
+            <span class="topic-pill pill-life">Imprevistos y Tijuana</span>
+            <button class="speak-btn" type="button" data-speak="Aguántame tantito, acaba de llegar el paquete de Amazon.">🔊 Escuchar</button>
+          </div>
+          <p class="phrase-es">¡<mark>Aguántame tantito</mark>! Acaba de llegar el paquete de Amazon.</p>
+          <p class="phrase-en">Hold on just a sec! The Amazon package just arrived.</p>
+          <div class="phrase-note"><strong>100% Tijuana/MX:</strong> <span class="mono">aguántame tantito</span> + <span class="mono">acabar de + inf.</span> ("just happened").</div>
+        </article>
+
+        <article class="phrase-card" data-topic="life">
+          <div class="phrase-top">
+            <span class="topic-pill pill-life">Imprevistos y Tijuana</span>
+            <button class="speak-btn" type="button" data-speak="Las luces están parpadeando; a ver si no se va la luz.">🔊 Escuchar</button>
+          </div>
+          <p class="phrase-es">Las luces <mark>están parpadeando</mark>; <mark>a ver si no</mark> se va la luz.</p>
+          <p class="phrase-en">The lights are flickering; let's hope the power doesn't go out.</p>
+          <div class="phrase-note"><strong>Súper mexicana:</strong> <span class="mono">a ver si no...</span> = "let's hope [something bad] doesn't happen".</div>
+        </article>
+
+        <article class="phrase-card" data-topic="life">
+          <div class="phrase-top">
+            <span class="topic-pill pill-life">Imprevistos y Tijuana</span>
+            <button class="speak-btn" type="button" data-speak="Hubo una inundación muy fuerte allá en Los Ángeles.">🔊 Escuchar</button>
+          </div>
+          <p class="phrase-es"><mark>Hubo</mark> una inundación muy fuerte allá en Los Ángeles.</p>
+          <p class="phrase-en">There was a really heavy flood over there in Los Angeles.</p>
+          <div class="phrase-note"><strong>Pretérito de haber:</strong> Usa <span class="mono">hubo</span> para eventos terminados (una inundación, un accidente).</div>
+        </article>
+
+        <article class="phrase-card" data-topic="life">
+          <div class="phrase-top">
+            <span class="topic-pill pill-life">Imprevistos y Tijuana</span>
+            <button class="speak-btn" type="button" data-speak="Qué susto, alguien se cayó del techo, pero por suerte no pasó a mayores.">🔊 Escuchar</button>
+          </div>
+          <p class="phrase-es">¡Qué susto! Alguien <mark>se cayó del techo</mark>, pero por suerte <mark>no pasó a mayores</mark>.</p>
+          <p class="phrase-en">What a scare! Someone fell off the roof, but luckily it didn't get any worse.</p>
+          <div class="phrase-note"><strong>Modismo útil:</strong> <span class="mono">no pasar a mayores</span> = it didn't turn into something serious.</div>
+        </article>
+
+        <article class="phrase-card" data-topic="life">
+          <div class="phrase-top">
+            <span class="topic-pill pill-life">Imprevistos y Tijuana</span>
+            <button class="speak-btn" type="button" data-speak="En estos casos hay que hacerse cargo del problema directamente.">🔊 Escuchar</button>
+          </div>
+          <p class="phrase-es">En estos casos hay que <mark>hacerse cargo del problema</mark> directamente.</p>
+          <p class="phrase-en">In these cases, you have to take ownership of the problem directly.</p>
+          <div class="phrase-note"><strong>Problem ownership:</strong> <span class="mono">hacerse cargo de</span> = to take charge / take ownership of.</div>
+        </article>
+
+        <article class="phrase-card" data-topic="life">
+          <div class="phrase-top">
+            <span class="topic-pill pill-life">Imprevistos y Tijuana</span>
+            <button class="speak-btn" type="button" data-speak="¿Cuándo agendamos la siguiente clase para revisar lo de los videos?">🔊 Escuchar</button>
+          </div>
+          <p class="phrase-es">¿Cuándo agendamos la siguiente clase para revisar <mark>lo de los videos</mark>?</p>
+          <p class="phrase-en">When shall we schedule the next class to go over the video stuff?</p>
+          <div class="phrase-note"><strong>Atajo conversacional:</strong> <span class="mono">lo de + tema</span> = "the thing about / the stuff with".</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- DIAGRAM 4: CULTURAL BRIDGE & TIJUANA REGISTER -->
+    <section id="puente-cultural">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Diagrama 4 · Puente Conceptual y Registro Mexicano</div>
+          <h2>Alma / Atma vs. IA — y Cómo Sonar Más Natural en Tijuana</h2>
+          <p class="section-desc">
+            A la izquierda, el mapa conceptual de la charla filosófica. A la derecha, el salto de un español "de libro" al español cálido y real de Tijuana.
+          </p>
+        </div>
+      </div>
+
+      <div class="diagram-card">
+        <svg viewBox="0 0 960 355" role="img" aria-label="Diagrama de alma y atma junto a equivalentes en español mexicano de Tijuana">
+          <defs>
+            <marker id="arrowTerra4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#C85A32" />
+            </marker>
+          </defs>
+          <!-- LEFT: ALMA / ATMA VENN -->
+          <rect x="12" y="12" width="444" height="330" rx="18" fill="#FAF7F2" stroke="#E5DDD0" stroke-width="1.6" />
+          <text x="34" y="44" fill="#6D4C7D" font-family="Fraunces, Georgia, serif" font-size="16.5" font-weight="700">Puente Filosófico: Alma · Atma · IA</text>
+
+          <!-- Venn Circles -->
+          <circle cx="155" cy="164" r="82" fill="#6D4C7D" fill-opacity="0.14" stroke="#6D4C7D" stroke-width="2" />
+          <circle cx="255" cy="164" r="82" fill="#C85A32" fill-opacity="0.14" stroke="#C85A32" stroke-width="2" />
+
+          <text x="116" y="140" text-anchor="middle" fill="#6D4C7D" font-family="Fraunces, Georgia, serif" font-size="16" font-weight="700">El Alma</text>
+          <text x="116" y="160" text-anchor="middle" fill="#556068" font-size="11.5">(Español)</text>
+          <text x="116" y="180" text-anchor="middle" fill="#1E2428" font-size="11.5">sentimiento</text>
+          <text x="116" y="196" text-anchor="middle" fill="#1E2428" font-size="11.5">espíritu</text>
+
+          <text x="296" y="140" text-anchor="middle" fill="#C85A32" font-family="Fraunces, Georgia, serif" font-size="16" font-weight="700">Atma</text>
+          <text x="296" y="160" text-anchor="middle" fill="#556068" font-size="11.5">(Sánscrito)</text>
+          <text x="296" y="180" text-anchor="middle" fill="#1E2428" font-size="11.5">ser interior</text>
+          <text x="296" y="196" text-anchor="middle" fill="#1E2428" font-size="11.5">esencia</text>
+
+          <text x="205" y="158" text-anchor="middle" fill="#1E2428" font-size="12" font-weight="700">Conciencia</text>
+          <text x="205" y="175" text-anchor="middle" fill="#1E2428" font-size="12" font-weight="700">Ética</text>
+
+          <!-- Contrast Strip for AI -->
+          <rect x="34" y="264" width="400" height="60" rx="12" fill="#FFFFFF" stroke="#1D6B78" stroke-width="1.5" stroke-dasharray="5 3" />
+          <text x="48" y="288" fill="#1E2428" font-size="12"><tspan fill="#1D6B78" font-weight="700">vs. IA:</tspan> modelos de lenguaje, datos y código abierto.</text>
+          <text x="48" y="309" fill="#556068" font-size="11.5">Procesa patrones, pero no tiene conciencia ni ética propia.</text>
+
+          <!-- RIGHT: STANDARD -> TIJUANA MX LADDER -->
+          <rect x="478" y="12" width="470" height="330" rx="18" fill="#FAF7F2" stroke="#E5DDD0" stroke-width="1.6" />
+          <text x="500" y="44" fill="#C85A32" font-family="Fraunces, Georgia, serif" font-size="16.5" font-weight="700">De Libro de Texto → Tijuana (MX)</text>
+
+          <!-- Column Headers -->
+          <text x="500" y="72" fill="#556068" font-size="11" font-weight="700">ESTÁNDAR / FORMAL</text>
+          <text x="726" y="72" fill="#C85A32" font-size="11" font-weight="700">NATURAL EN TIJUANA</text>
+
+          <!-- Row 1 -->
+          <rect x="500" y="84" width="194" height="38" rx="9" fill="#FFFFFF" stroke="#E5DDD0" />
+          <text x="512" y="108" fill="#556068" font-size="12.5">Espera un momento</text>
+          <path d="M 698 103 L 718 103" stroke="#C85A32" stroke-width="2" marker-end="url(#arrowTerra4)" />
+          <rect x="724" y="84" width="204" height="38" rx="9" fill="#FDF0EB" stroke="#ECC3B3" />
+          <text x="736" y="108" fill="#8F3718" font-size="12.5" font-weight="700">Aguántame tantito</text>
+
+          <!-- Row 2 -->
+          <rect x="500" y="132" width="194" height="38" rx="9" fill="#FFFFFF" stroke="#E5DDD0" />
+          <text x="512" y="156" fill="#556068" font-size="12.5">Tenemos problemas</text>
+          <path d="M 698 151 L 718 151" stroke="#C85A32" stroke-width="2" marker-end="url(#arrowTerra4)" />
+          <rect x="724" y="132" width="204" height="38" rx="9" fill="#FDF0EB" stroke="#ECC3B3" />
+          <text x="736" y="156" fill="#8F3718" font-size="12.5" font-weight="700">Tenemos broncas</text>
+
+          <!-- Row 3 -->
+          <rect x="500" y="180" width="194" height="38" rx="9" fill="#FFFFFF" stroke="#E5DDD0" />
+          <text x="512" y="204" fill="#556068" font-size="12.5">Aumenta el volumen</text>
+          <path d="M 698 199 L 718 199" stroke="#C85A32" stroke-width="2" marker-end="url(#arrowTerra4)" />
+          <rect x="724" y="180" width="204" height="38" rx="9" fill="#FDF0EB" stroke="#ECC3B3" />
+          <text x="736" y="204" fill="#8F3718" font-size="12.5" font-weight="700">Súbele al volumen</text>
+
+          <!-- Row 4 -->
+          <rect x="500" y="228" width="194" height="38" rx="9" fill="#FFFFFF" stroke="#E5DDD0" />
+          <text x="512" y="252" fill="#556068" font-size="12.5">Esperemos que no pase</text>
+          <path d="M 698 247 L 718 247" stroke="#C85A32" stroke-width="2" marker-end="url(#arrowTerra4)" />
+          <rect x="724" y="228" width="204" height="38" rx="9" fill="#FDF0EB" stroke="#ECC3B3" />
+          <text x="736" y="252" fill="#8F3718" font-size="12.5" font-weight="700">A ver si no pasa</text>
+
+          <!-- Row 5 -->
+          <rect x="500" y="276" width="194" height="38" rx="9" fill="#FFFFFF" stroke="#E5DDD0" />
+          <text x="512" y="300" fill="#556068" font-size="12.5">El programa no responde</text>
+          <path d="M 698 295 L 718 295" stroke="#C85A32" stroke-width="2" marker-end="url(#arrowTerra4)" />
+          <rect x="724" y="276" width="204" height="38" rx="9" fill="#FDF0EB" stroke="#ECC3B3" />
+          <text x="736" y="300" fill="#8F3718" font-size="12.5" font-weight="700">Se trabó el programa</text>
+        </svg>
+        <div class="diagram-caption">
+          <span><strong>Dato curioso de tus notas:</strong> La transcripción automática escuchó «Antiguana» cuando hablaron de <strong>Tijuana</strong> — practicar la <em>j</em> fuerte de Tijuana (como una <em>h</em> aspirada) te ayuda a que suene súper claro.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- GRAMMAR TRAPS FROM THIS CLASS -->
+    <section id="trampas">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Detalles de Nivel Intermedio</div>
+          <h2>4 Trampas Clásicas que Salieron en Tu Clase</h2>
+          <p class="section-desc">
+            Pequeños detalles de género, sonido y significado que aparecieron justo en los temas de tu sesión del 2 de diciembre.
+          </p>
+        </div>
+      </div>
+
+      <div class="traps-grid">
+        <div class="trap-card">
+          <h3 class="trap-title">1. «El alma» es femenino</h3>
+          <div class="trap-compare">
+            <div class="chip-ok">✓ el alma humana / las almas puras</div>
+            <div class="chip-no">✗ la alma / el alma humano</div>
+          </div>
+          <p class="trap-explain">
+            Los sustantivos femeninos que empiezan con <strong>a- / ha-</strong> tónica usan <em>el</em> en singular (<em>el agua, el alma, el área</em>), pero sus adjetivos siguen en femenino.
+          </p>
+        </div>
+
+        <div class="trap-card teal">
+          <h3 class="trap-title">2. «El papa» vs. «La papa» vs. «Papá»</h3>
+          <div class="trap-compare">
+            <div class="chip-ok">✓ el papa (the pope) · el papá (dad)</div>
+            <div class="chip-ok">✓ la papa (the potato — en México)</div>
+          </div>
+          <p class="trap-explain">
+            Al hablar de religión y ética en clase, el artículo y la tilde lo cambian todo. En México, «la papa» es la palabra diaria para <em>potato</em>.
+          </p>
+        </div>
+
+        <div class="trap-card sage">
+          <h3 class="trap-title">3. «China e India» (y → e)</h3>
+          <div class="trap-compare">
+            <div class="chip-ok">✓ China e India · ética e inteligencia</div>
+            <div class="chip-no">✗ China y India · ética y inteligencia</div>
+          </div>
+          <p class="trap-explain">
+            Cuando la siguiente palabra empieza con sonido <strong>i- / hi-</strong>, cambiamos <em>y</em> por <strong>e</strong> para evitar repetir el mismo sonido.
+          </p>
+        </div>
+
+        <div class="trap-card gold">
+          <h3 class="trap-title">4. «Acordarse de» vs. «Recordar»</h3>
+          <div class="trap-compare">
+            <div class="chip-ok">✓ Acuérdate de ver a la cámara.</div>
+            <div class="chip-ok">✓ Recuerda ver a la cámara.</div>
+          </div>
+          <p class="trap-explain">
+            Ambos significan <em>to remember</em>: <strong>acordarse</strong> lleva pronombre + <strong>de</strong>, mientras que <strong>recordar</strong> va directo al verbo o sustantivo.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MINI VOCABULARY BANK -->
+    <section id="vocabulario">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Referencia Rápida</div>
+          <h2>Banco de Vocabulario de la Sesión</h2>
+        </div>
+      </div>
+
+      <div class="vocab-grid">
+        <div class="vocab-box">
+          <h3>Grabación y Podcast</h3>
+          <ul class="vocab-list">
+            <li><span class="v-es">la plantilla</span><span class="v-en">template</span></li>
+            <li><span class="v-es">la resolución 4K</span><span class="v-en">4K resolution</span></li>
+            <li><span class="v-es">el nivel del micrófono</span><span class="v-en">mic level</span></li>
+            <li><span class="v-es">la batería de respaldo</span><span class="v-en">UPS / backup battery</span></li>
+            <li><span class="v-es">el contacto visual</span><span class="v-en">eye contact</span></li>
+            <li><span class="v-es">agendar una sesión</span><span class="v-en">to schedule a session</span></li>
+          </ul>
+        </div>
+
+        <div class="vocab-box">
+          <h3>IA y Filosofía</h3>
+          <ul class="vocab-list">
+            <li><span class="v-es">la conciencia</span><span class="v-en">consciousness</span></li>
+            <li><span class="v-es">el alma (f.)</span><span class="v-en">soul</span></li>
+            <li><span class="v-es">el marco ético</span><span class="v-en">ethical framework</span></li>
+            <li><span class="v-es">el modelo de lenguaje</span><span class="v-en">language model</span></li>
+            <li><span class="v-es">código abierto</span><span class="v-en">open source</span></li>
+            <li><span class="v-es">tener precaución</span><span class="v-en">to exercise caution</span></li>
+          </ul>
+        </div>
+
+        <div class="vocab-box">
+          <h3>Economía y Políticas</h3>
+          <ul class="vocab-list">
+            <li><span class="v-es">la manufactura</span><span class="v-en">manufacturing</span></li>
+            <li><span class="v-es">desplazar empleos</span><span class="v-en">to displace jobs</span></li>
+            <li><span class="v-es">las políticas editoriales</span><span class="v-en">editorial policies</span></li>
+            <li><span class="v-es">el mercado internacional</span><span class="v-en">international market</span></li>
+            <li><span class="v-es">la distribución</span><span class="v-en">distribution</span></li>
+            <li><span class="v-es">la revolución industrial</span><span class="v-en">industrial revolution</span></li>
+          </ul>
+        </div>
+
+        <div class="vocab-box">
+          <h3>Imprevistos y Vida Diaria</h3>
+          <ul class="vocab-list">
+            <li><span class="v-es">parpadear (las luces)</span><span class="v-en">to flicker</span></li>
+            <li><span class="v-es">la inundación</span><span class="v-en">flooding</span></li>
+            <li><span class="v-es">el techo</span><span class="v-en">roof / ceiling</span></li>
+            <li><span class="v-es">el repartidor</span><span class="v-en">delivery driver</span></li>
+            <li><span class="v-es">hacerse cargo</span><span class="v-en">to take ownership</span></li>
+            <li><span class="v-es">la bronca (MX)</span><span class="v-en">problem / hassle</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Guía creada a partir de tus notas <strong>«Spanish class Tijuana time — 2026/12/02»</strong> · Nivel intermedio conversacional (es-MX).
+  </footer>
+
+  <script>
+    (function () {
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const phraseCards = document.querySelectorAll('.phrase-card');
+      const recallToggle = document.getElementById('recallToggle');
+      const speakButtons = document.querySelectorAll('.speak-btn');
+
+      function setFilter(topic) {
+        filterButtons.forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.filter === topic);
+        });
+        phraseCards.forEach((card) => {
+          const match = topic === 'all' || card.dataset.topic === topic;
+          card.classList.toggle('hidden', !match);
+        });
+      }
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => setFilter(btn.dataset.filter));
+      });
+
+      // Expose click handler for Mind Map SVG nodes
+      window.jumpToTopic = function (topic) {
+        setFilter(topic);
+        const section = document.getElementById('frases');
+        if (section) section.scrollIntoView({ behavior: 'smooth' });
+      };
+
+      // Active Recall Mode toggle (hide/reveal English)
+      recallToggle.addEventListener('click', () => {
+        const active = document.body.classList.toggle('recall-mode');
+        recallToggle.classList.toggle('active', active);
+        recallToggle.textContent = active
+          ? 'Modo Recuerdo: Activo (clic en la frase para ver inglés)'
+          : 'Modo Recuerdo: Ocultar Inglés';
+        if (!active) {
+          document.querySelectorAll('.phrase-en.revealed').forEach((el) => el.classList.remove('revealed'));
+        }
+      });
+
+      document.querySelectorAll('.phrase-en').forEach((el) => {
+        el.addEventListener('click', () => {
+          if (document.body.classList.contains('recall-mode')) {
+            el.classList.toggle('revealed');
+          }
+        });
+      });
+
+      // Optional Mexican Spanish TTS via Web Speech API
+      const hasSpeech = 'speechSynthesis' in window;
+      if (!hasSpeech) {
+        speakButtons.forEach((b) => (b.style.display = 'none'));
+      } else {
+        function getMexicanVoice() {
+          const voices = window.speechSynthesis.getVoices();
+          return (
+            voices.find((v) => v.lang === 'es-MX') ||
+            voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('es-419')) ||
+            voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('es')) ||
+            null
+          );
+        }
+
+        // Warm up voice list in Chrome/Safari
+        window.speechSynthesis.getVoices();
+        window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+
+        speakButtons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(btn.dataset.speak);
+            utter.lang = 'es-MX';
+            utter.rate = 0.94;
+            const voice = getMexicanVoice();
+            if (voice) utter.voice = voice;
+            window.speechSynthesis.speak(utter);
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

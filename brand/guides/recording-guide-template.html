@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Video Recording &amp; Editing Guide — Simple Team Template</title>
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --card: #ffffff;
+      --ink: #182026;
+      --muted: #5c6770;
+      --border: #e5e0d8;
+      --teal: #1f9d8b;
+      --terracotta: #e07a3d;
+      --gold: #d99b26;
+      --soft-teal: #eef8f6;
+      --soft-warm: #fdf4ee;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      padding: 32px 20px 64px;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    /* Top brand accent strip */
+    .accent-bar {
+      display: flex;
+      height: 6px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+    .accent-bar span:nth-child(1) { flex: 1; background: var(--terracotta); }
+    .accent-bar span:nth-child(2) { flex: 1; background: var(--teal); }
+    .accent-bar span:nth-child(3) { flex: 1; background: var(--gold); }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 30px;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    button {
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    button.primary {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #ffffff;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    /* 3-step overview strip */
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .flow-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .flow-num {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      color: #fff;
+    }
+    .n1 { background: var(--terracotta); }
+    .n2 { background: var(--teal); }
+    .n3 { background: var(--gold); color: #182026; }
+
+    .flow-title {
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .flow-desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Section cards */
+    section.card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 20px;
+    }
+
+    p.hint {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Checklists */
+    ul.checklist {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    ul.checklist li label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    ul.checklist input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      accent-color: var(--teal);
+      flex-shrink: 0;
+    }
+
+    ul.checklist li.done span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .tip-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--soft-warm);
+      border-left: 4px solid var(--terracotta);
+      font-size: 14px;
+    }
+
+    .tip-box.teal {
+      background: var(--soft-teal);
+      border-left-color: var(--teal);
+    }
+
+    /* Script template form */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    input[type="text"],
+    textarea {
+      width: 100%;
+      font: inherit;
+      font-size: 14px;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fcfbf9;
+      color: var(--ink);
+    }
+
+    textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      background: #f1eee9;
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    .copy-status {
+      font-size: 13px;
+      color: var(--teal);
+      font-weight: 600;
+      margin-left: 8px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 24px;
+    }
+
+    @media (max-width: 680px) {
+      .flow, .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .actions, #copyBtn, #resetBtn { display: none; }
+      section.card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="accent-bar" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </div>
+
+    <header>
+      <div>
+        <div class="eyebrow">Team Production Guide · Guía de Grabación</div>
+        <h1>How to Record &amp; Edit Our Videos</h1>
+        <p class="subtitle">Simple 3-step workflow: Script → Record → Edit &amp; Apply Brand</p>
+      </div>
+      <div class="actions">
+        <button id="resetBtn" type="button" onclick="resetChecks()">Reset Checks</button>
+        <button class="primary" type="button" onclick="window.print()">Print / Save PDF</button>
+      </div>
+    </header>
+
+    <!-- 3-Step Overview -->
+    <div class="flow">
+      <div class="flow-item">
+        <span class="flow-num n1">STEP 1</span>
+        <div class="flow-title">Write a Short Script</div>
+        <div class="flow-desc">Agree on topic, 3–4 bullet points, and key Spanish words.</div>
+      </div>
+      <div class="flow-item">
+        <span class="flow-num n2">STEP 2</span>
+        <div class="flow-title">Record Clean Video</div>
+        <div class="flow-desc">Use headphones, center framing, and a 3-second pause at start.</div>
+      </div>
+      <div class="flow-item">
+        <span class="flow-num n3">STEP 3</span>
+        <div class="flow-title">Edit &amp; Apply Brand</div>
+        <div class="flow-desc">Load clip into Remotion to add titles, map/text, and subtitles.</div>
+      </div>
+    </div>
+
+    <!-- STEP 1: SCRIPT -->
+    <section class="card">
+      <div class="section-head">
+        <span class="flow-num n1">STEP 1</span>
+        <h2>Prepare the Script / Outline (5–10 mins)</h2>
+      </div>
+      <p class="hint">
+        Don't memorize word-for-word — use short bullet points so the conversation stays natural.
+        Fill this out before hitting record so the editor knows what titles and visuals to add later.
+      </p>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="epTitle">Episode Title (Spanish + English)</label>
+          <input id="epTitle" type="text" placeholder="e.g., Las 3 Regiones de México / The 3 Regions of Mexico" />
+        </div>
+        <div class="field">
+          <label for="speakers">Speakers &amp; Roles</label>
+          <input id="speakers" type="text" placeholder="e.g., Jorge Ambriz (Maestro) &amp; Khajan Pandey (Estudiante)" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="hook">1. Opening Question / Hook (20–30 sec)</label>
+        <textarea id="hook" placeholder="What real-life experience or question kicks off the conversation?"></textarea>
+      </div>
+
+      <div class="field">
+        <label for="points">2. Main Talking Points (3–4 short sections / chapters)</label>
+        <textarea id="points" placeholder="- Point 1: ...&#10;- Point 2: ...&#10;- Point 3: ..."></textarea>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="visuals">3. Words, Cities, or Visuals to Show on Screen</label>
+          <textarea id="visuals" placeholder="e.g., Mexico map, Guadalajara, Monterrey, CDMX, 22 millones"></textarea>
+        </div>
+        <div class="field">
+          <label for="closing">4. Follow-Up Question &amp; Closing Line</label>
+          <textarea id="closing" placeholder="e.g., Personal question for the teacher + question for viewers in the comments"></textarea>
+        </div>
+      </div>
+
+      <div>
+        <button id="copyBtn" class="primary" type="button" onclick="copyScript()">Copy Script Outline</button>
+        <span id="copyStatus" class="copy-status"></span>
+      </div>
+    </section>
+
+    <!-- STEP 2: RECORD -->
+    <section class="card">
+      <div class="section-head">
+        <span class="flow-num n2">STEP 2</span>
+        <h2>Record the Video (Pre-Flight Checklist)</h2>
+      </div>
+      <p class="hint">Check these off right before pressing record. Clean raw footage saves hours of editing.</p>
+
+      <ul class="checklist" id="recordList">
+        <li>
+          <label>
+            <input type="checkbox" />
+            <span><strong>Wear headphones / earbuds</strong> — prevents microphone echo and loud audio feedback squeals.</span>
+          </label>
+        </li>
+        <li>
+          <label>
+            <input type="checkbox" />
+            <span><strong>Record in horizontal 16:9 (1080p if available)</strong> — place the camera at eye level.</span>
+          </label>
+        </li>
+        <li>
+          <label>
+            <input type="checkbox" />
+            <span><strong>Center your face in the frame</strong> — leaves clean space on the left &amp; right for chapter titles, maps, and callouts.</span>
+          </label>
+        </li>
+        <li>
+          <label>
+            <input type="checkbox" />
+            <span><strong>Face a light source (window or lamp)</strong> — avoid bright windows directly behind you.</span>
+          </label>
+        </li>
+        <li>
+          <label>
+            <input type="checkbox" />
+            <span><strong>Hide meeting name tags if possible</strong> — keeps the bottom-left clean for our branded lower-thirds.</span>
+          </label>
+        </li>
+        <li>
+          <label>
+            <input type="checkbox" />
+            <span><strong>Pause 3 seconds silently before speaking</strong> — smile, wait 3 seconds, then start directly with <em>"Hola..."</em> (if you need a second take, pause 3 seconds again and restart the sentence).</span>
+          </label>
+        </li>
+        <li>
+          <label>
+            <input type="checkbox" />
+            <span><strong>Pause 2 seconds at the end before stopping</strong> — avoids cutting off the last word.</span>
+          </label>
+        </li>
+      </ul>
+
+      <div class="tip-box">
+        <strong>Quick tip for bilingual learners:</strong> It's completely fine to pause or think for a second — we can tighten long pauses during editing. Just avoid talking over each other so subtitles stay clean.
+      </div>
+    </section>
+
+    <!-- STEP 3: EDIT & BRAND -->
+    <section class="card">
+      <div class="section-head">
+        <span class="flow-num n3">STEP 3</span>
+        <h2>Edit &amp; Apply Brand Using Our Video Tool (Remotion)</h2>
+      </div>
+      <p class="hint">Once the raw <code>.mp4</code> is saved, follow these steps to turn it into a branded YouTube video.</p>
+
+      <ul class="checklist" id="editList">
+        <li>
+          <label>
+            <input type="checkbox" />
+            <span><strong>Save the raw video</strong> into the project's <code>public/</code> folder with a clean filename (e.g., <code>public/episode-topic.mp4</code>).</span>
+          </label>
+        </li>
+        <li>
+          <label>
+            <input type="checkbox" />
+            <span><strong>Open the editing tool / AI assistant</strong> with the video file and your Step 1 script outline.</span>
+          </label>
+        </li>
+        <li>
+          <label>
+            <input type="checkbox" />
+            <span><strong>Trim the start &amp; end</strong> (remove any <em>"grabando / toma dos"</em> slate and dead air) and clean up any mic noise.</span>
+          </label>
+        </li>
+        <li>
+          <label>
+            <input type="checkbox" />
+            <span><strong>Apply brand elements</strong> using our Remotion template:
+              Intro Title Card, Bilingual Subtitles (Spanish + English), Chapter Badges, Speaker Lower-Thirds, Visual Map / Key-Point Callouts, and Outro Recap Card.
+            </span>
+          </label>
+        </li>
+        <li>
+          <label>
+            <input type="checkbox" />
+            <span><strong>Preview in Remotion Studio</strong> (<code>npm run dev</code> → <code>http://localhost:3000</code>) and adjust any text, timing, or colors.</span>
+          </label>
+        </li>
+        <li>
+          <label>
+            <input type="checkbox" />
+            <span><strong>Export 1080p MP4</strong> (<code>npx remotion render</code>) and paste the generated chapter timestamps into the YouTube description.</span>
+          </label>
+        </li>
+      </ul>
+
+      <div class="tip-box teal">
+        <strong>Brand Consistency Reminder:</strong> Always use the same 16:9 YouTube layout (<code>1920×1080</code>), brand fonts (Plus Jakarta Sans + Inter), warm terracotta / teal / gold palette, and bilingual Spanish-first subtitles.
+      </div>
+    </section>
+
+    <footer>
+      Local team template — double-click to open anytime in your browser. Changes to checkboxes and script fields stay saved in this browser.
+    </footer>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "buena_onda_recording_guide_v1";
+
+    function saveState() {
+      const checks = Array.from(document.querySelectorAll('input[type="checkbox"]')).map((el) => el.checked);
+      const fields = {};
+      document.querySelectorAll("input[type='text'], textarea").forEach((el) => {
+        fields[el.id] = el.value;
+      });
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ checks, fields }));
+      } catch (e) {
+        // Ignore storage errors in restricted file:// contexts
+      }
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (Array.isArray(data.checks)) {
+          document.querySelectorAll('input[type="checkbox"]').forEach((el, i) => {
+            el.checked = Boolean(data.checks[i]);
+            el.closest("li").classList.toggle("done", el.checked);
+          });
+        }
+        if (data.fields) {
+          Object.entries(data.fields).forEach(([id, val]) => {
+            const el = document.getElementById(id);
+            if (el) el.value = val;
+          });
+        }
+      } catch (e) {
+        // Ignore storage errors
+      }
+    }
+
+    document.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
+      cb.addEventListener("change", () => {
+        cb.closest("li").classList.toggle("done", cb.checked);
+        saveState();
+      });
+    });
+
+    document.querySelectorAll("input[type='text'], textarea").forEach((input) => {
+      input.addEventListener("input", saveState);
+    });
+
+    function resetChecks() {
+      document.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
+        cb.checked = false;
+        cb.closest("li").classList.remove("done");
+      });
+      saveState();
+    }
+
+    function copyScript() {
+      const title = document.getElementById("epTitle").value || "(TBD)";
+      const speakers = document.getElementById("speakers").value || "(TBD)";
+      const hook = document.getElementById("hook").value || "(TBD)";
+      const points = document.getElementById("points").value || "(TBD)";
+      const visuals = document.getElementById("visuals").value || "(TBD)";
+      const closing = document.getElementById("closing").value || "(TBD)";
+
+      const text = [
+        `EPISODE: ${title}`,
+        `SPEAKERS: ${speakers}`,
+        "",
+        `1. OPENING QUESTION / HOOK:\n${hook}`,
+        "",
+        `2. MAIN TALKING POINTS:\n${points}`,
+        "",
+        `3. ON-SCREEN VISUALS / KEYWORDS:\n${visuals}`,
+        "",
+        `4. CLOSING / FOLLOW-UP:\n${closing}`,
+      ].join("\n");
+
+      const status = document.getElementById("copyStatus");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          status.textContent = "Copied to clipboard!";
+          setTimeout(() => (status.textContent = ""), 2500);
+        });
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        status.textContent = "Copied to clipboard!";
+        setTimeout(() => (status.textContent = ""), 2500);
+      }
+    }
+
+    loadState();
+  </script>
+</body>
+</html>

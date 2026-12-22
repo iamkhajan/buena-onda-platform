@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guion Bilingüe (ES + EN) — Calendario Gregoriano vs. Calendario de Bharat</title>
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --card: #ffffff;
+      --ink: #182026;
+      --muted: #5c6770;
+      --border: #e5e0d8;
+      --teal: #1f9d8b;
+      --terracotta: #e07a3d;
+      --gold: #c98a18;
+      --soft-teal: #eef8f6;
+      --soft-warm: #fdf4ee;
+      --soft-gold: #fdf9ec;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      padding: 28px 20px 64px;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    .accent-bar { display: flex; height: 6px; border-radius: 999px; overflow: hidden; margin-bottom: 22px; }
+    .accent-bar span:nth-child(1) { flex: 1; background: var(--teal); }
+    .accent-bar span:nth-child(2) { flex: 1; background: var(--terracotta); }
+    .accent-bar span:nth-child(3) { flex: 1; background: var(--gold); }
+    .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal); margin-bottom: 6px; }
+    h1 { margin: 0; font-size: 29px; line-height: 1.2; }
+    .subtitle { margin: 6px 0 22px; color: var(--muted); font-size: 14.5px; }
+    .speakers { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 24px; }
+    .speaker-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 15px 18px; }
+    .speaker-card.greg { border-top: 4px solid var(--teal); }
+    .speaker-card.bharat { border-top: 4px solid var(--terracotta); }
+    .badge { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; margin-bottom: 6px; }
+    .badge.teal { background: var(--soft-teal); color: var(--teal); }
+    .badge.warm { background: var(--soft-warm); color: var(--terracotta); }
+    h2 { font-size: 19px; margin: 28px 0 12px; }
+    .section-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; margin-bottom: 16px; }
+    .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+    .section-header h3 { margin: 0; font-size: 16.5px; }
+    .time { font-size: 12px; font-weight: 700; color: var(--muted); background: #f3efe9; padding: 3px 10px; border-radius: 999px; }
+    .turn { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 12px 14px; border-radius: 10px; margin-bottom: 10px; border: 1px solid var(--border); }
+    .turn:last-child { margin-bottom: 0; }
+    .turn.jorge { background: #f7fcfb; border-left: 4px solid var(--teal); }
+    .turn.khajan { background: #fef9f5; border-left: 4px solid var(--terracotta); }
+    .turn-meta { grid-column: 1 / -1; font-size: 12px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: -4px; }
+    .turn.jorge .turn-meta { color: var(--teal); }
+    .turn.khajan .turn-meta { color: var(--terracotta); }
+    .lang-tag { display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: 0.06em; padding: 2px 6px; border-radius: 4px; margin-right: 6px; vertical-align: middle; }
+    .lang-es { background: #182026; color: #fff; }
+    .lang-en { background: #e8e2d8; color: #3a4248; }
+    .es-text { font-size: 14.5px; font-weight: 500; color: var(--ink); }
+    .en-text { font-size: 13.5px; color: var(--muted); }
+    table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; margin-bottom: 24px; }
+    th, td { text-align: left; padding: 11px 13px; border-bottom: 1px solid var(--border); vertical-align: top; font-size: 13.5px; }
+    th { background: #f3efe9; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    tr:last-child td { border-bottom: none; }
+    .tip { background: var(--soft-gold); border: 1px solid #f0dca8; border-radius: 12px; padding: 14px 16px; font-size: 13.5px; margin-top: 18px; }
+    @media (max-width: 760px) { .speakers, .turn { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="accent-bar"><span></span><span></span><span></span></div>
+    <div class="eyebrow">Buena Onda · Guion Bilingüe (Español + English) · Subtítulos ES · EN · हिन्दी</div>
+    <h1>Calendario Gregoriano vs. Calendario de Bharat</h1>
+    <p class="subtitle">Video hablado en <strong>Español</strong> con traducción en <strong>Inglés</strong> lado a lado · Duración objetivo: ~3:00–3:30 (16:9) + 3 Shorts (9:16).</p>
+
+    <div class="speakers">
+      <div class="speaker-card greg">
+        <span class="badge teal">Hablante 1 · Calendario Gregoriano</span>
+        <div><strong>Maestro Jorge Ambriz</strong></div>
+        <div style="color: var(--muted); font-size: 13px; margin-top: 4px;">1 de enero · 100% Solar · 12 meses romanos · Propósito civil · Reforma de 1582 (Papa Gregorio XIII / Pascua).</div>
+      </div>
+      <div class="speaker-card bharat">
+        <span class="badge warm">Hablante 2 · Calendario de Bharat</span>
+        <div><strong>Khajan Pandey</strong></div>
+        <div style="color: var(--muted); font-size: 13px; margin-top: 4px;">Empieza en Chaitra (mar–abr) · Lunisolar (Luna + Sol + Adhik Maas) · 12 meses (Nakshatras) · Propósito cultural y raíz védica.</div>
+      </div>
+    </div>
+
+    <h2>Guion Paso a Paso (Español para hablar · English for reference)</h2>
+
+    <!-- BLOQUE 0 -->
+    <div class="section-card">
+      <div class="section-header">
+        <h3>01 · Introducción / Gancho (Hook)</h3>
+        <span class="time">0:00 – 0:30</span>
+      </div>
+      <div class="turn khajan">
+        <div class="turn-meta">Khajan · Gancho (Hook)</div>
+        <div class="es-text"><span class="lang-tag lang-es">ES</span>"¡Hola a todos! Hoy vamos a hablar de algo que usamos todos los días: el calendario. Pero, Maestro Jorge, ¿sabías que en <strong>Bharat</strong> el año nuevo no empieza en enero... sino en marzo o abril?"</div>
+        <div class="en-text"><span class="lang-tag lang-en">EN</span>"Hi everyone! Today we're talking about something we use every day: the calendar. But Maestro Jorge, did you know that in <strong>Bharat</strong>, the New Year doesn't start in January—it starts in March or April?"</div>
+      </div>
+      <div class="turn jorge">
+        <div class="turn-meta">Maestro Jorge · Presentación</div>
+        <div class="es-text"><span class="lang-tag lang-es">ES</span>"¡Qué interesante, Khajan! Hoy vamos a comparar dos grandes formas de medir el tiempo: yo les explicaré el <strong>calendario gregoriano</strong>, el estándar global..."</div>
+        <div class="en-text"><span class="lang-tag lang-en">EN</span>"How interesting, Khajan! Today we're comparing two great ways of measuring time: I'll explain the <strong>Gregorian calendar</strong>, the global standard..."</div>
+      </div>
+      <div class="turn khajan">
+        <div class="turn-meta">Khajan · Vista previa</div>
+        <div class="es-text"><span class="lang-tag lang-es">ES</span>"...y yo les explicaré el <strong>calendario de Bharat</strong>: cuándo empieza, cómo combina el Sol y la Luna, cuántos meses tiene, cuál es su propósito y su origen religioso."</div>
+        <div class="en-text"><span class="lang-tag lang-en">EN</span>"...and I'll explain the <strong>Bharat calendar</strong>: when it starts, how it combines the Sun and Moon, how many months it has, its purpose, and its religious background."</div>
+      </div>
+    </div>
+
+    <!-- BLOQUE 1 -->
+    <div class="section-card">
+      <div class="section-header">
+        <h3>02 · Bloque 1: El Calendario Gregoriano (Maestro Jorge)</h3>
+        <span class="time">0:30 – 1:30</span>
+      </div>
+      <div class="turn jorge">
+        <div class="turn-meta">1 · Cuándo empieza (When it starts)</div>
+        <div class="es-text"><span class="lang-tag lang-es">ES</span>"El calendario gregoriano empieza siempre el <strong>1 de enero</strong>, en pleno invierno. Dato curioso: en la antigua Roma empezaba en marzo, hasta que Julio César lo cambió a enero."</div>
+        <div class="en-text"><span class="lang-tag lang-en">EN</span>"The Gregorian calendar always starts on <strong>January 1</strong>, in winter. Fun fact: in ancient Rome it started in March, until Julius Caesar moved it to January."</div>
+      </div>
+      <div class="turn jorge">
+        <div class="turn-meta">2 · Base solar (Solar dependence)</div>
+        <div class="es-text"><span class="lang-tag lang-es">ES</span>"Es <strong>100% solar</strong>: sigue la vuelta de la Tierra alrededor del Sol (<strong>365 días y un cuarto</strong>). Por eso, cada 4 años agregamos un <strong>día bisiesto</strong>, el 29 de febrero, para que las estaciones no cambien."</div>
+        <div class="en-text"><span class="lang-tag lang-en">EN</span>"It's <strong>100% solar</strong>: it follows Earth's orbit around the Sun (<strong>365 and a quarter days</strong>). That's why every 4 years we add a <strong>leap day</strong>, February 29, so the seasons stay fixed."</div>
+      </div>
+      <div class="turn jorge">
+        <div class="turn-meta">3 · Cuántos meses y origen (12 months &amp; name origins)</div>
+        <div class="es-text"><span class="lang-tag lang-es">ES</span>"Tiene <strong>12 meses</strong> de 28 a 31 días. Sus nombres vienen de Roma: dioses como <em>Jano</em> (enero) y <em>Marte</em> (marzo), emperadores como <em>Julio</em> y <em>Augusto</em>, y números en latín: <em>septiembre</em> era el 7, <em>octubre</em> el 8, <em>noviembre</em> el 9 y <em>diciembre</em> el 10."</div>
+        <div class="en-text"><span class="lang-tag lang-en">EN</span>"It has <strong>12 months</strong> (28–31 days). Names come from Rome: gods like <em>Janus</em> and <em>Mars</em>, emperors <em>Julius</em> and <em>Augustus</em>, and Latin numbers: <em>September</em> was 7, <em>October</em> 8, <em>November</em> 9, and <em>December</em> 10."</div>
+      </div>
+      <div class="turn jorge">
+        <div class="turn-meta">4 · Propósito y trasfondo religioso (Purpose &amp; religion)</div>
+        <div class="es-text"><span class="lang-tag lang-es">ES</span>"En <strong>octubre de 1582</strong>, el <strong>Papa Gregorio XIII</strong> reformó el calendario juliano porque se había atrasado 10 días y movía la fecha de la <strong>Pascua</strong>. Hoy su propósito es ser el estándar civil y comercial en todo el mundo."</div>
+        <div class="en-text"><span class="lang-tag lang-en">EN</span>"In <strong>October 1582</strong>, <strong>Pope Gregory XIII</strong> reformed the Julian calendar because it had drifted 10 days and shifted <strong>Easter</strong>. Today its purpose is serving as the global civil and business standard."</div>
+      </div>
+    </div>
+
+    <!-- BLOQUE 2 -->
+    <div class="section-card">
+      <div class="section-header">
+        <h3>03 · Bloque 2: El Calendario de Bharat (Khajan)</h3>
+        <span class="time">1:30 – 2:45</span>
+      </div>
+      <div class="turn khajan">
+        <div class="turn-meta">1 · Cuándo empieza (Starts in Chaitra — Mar/Apr, NOT Jan!)</div>
+        <div class="es-text"><span class="lang-tag lang-es">ES</span>"En <strong>Bharat</strong>, nuestro año tradicional <strong>no empieza en enero</strong>: empieza en el mes de <strong>Chaitra (चैत्र)</strong>, alrededor de <strong>marzo o abril</strong>, con la primavera (<em>Gudi Padwa</em>, <em>Ugadi</em>, <em>Navratri</em>). En el calendario nacional <em>Saka</em>, empieza el <strong>22 de marzo</strong>."</div>
+        <div class="en-text"><span class="lang-tag lang-en">EN</span>"In <strong>Bharat</strong>, our traditional year <strong>doesn't start in January</strong>: it starts in <strong>Chaitra</strong>, around <strong>March or April</strong>, with spring (<em>Gudi Padwa</em>, <em>Ugadi</em>, <em>Navratri</em>). On the official <em>Saka</em> calendar, it starts <strong>March 22</strong>."</div>
+      </div>
+      <div class="turn khajan">
+        <div class="turn-meta">2 · Dependencia de la Luna y el Sol (Lunar + Solar concept)</div>
+        <div class="es-text"><span class="lang-tag lang-es">ES</span>"Nuestro calendario tradicional —el <strong>Panchang</strong>— es <strong>lunisolar</strong>: depende de la <strong>Luna y el Sol</strong>. Cada mes sigue a la Luna (~29.5 días, 15 de luna creciente y 15 de menguante), sumando <strong>354 días</strong>. Para sincronizarse con el Sol y las estaciones, cada 2 o 3 años agregamos un <strong>mes extra</strong>: <strong>Adhik Maas</strong>."</div>
+        <div class="en-text"><span class="lang-tag lang-en">EN</span>"Our traditional calendar—the <strong>Panchang</strong>—is <strong>lunisolar</strong>: it depends on both the <strong>Moon and Sun</strong>. Each month tracks the Moon (~29.5 days, 15 waxing + 15 waning), totaling <strong>354 days</strong>. To sync with the Sun and seasons, every 2–3 years we add an <strong>extra leap month</strong>: <strong>Adhik Maas</strong>."</div>
+      </div>
+      <div class="turn khajan">
+        <div class="turn-meta">3 · Cuántos meses y origen (12 months &amp; Nakshatras)</div>
+        <div class="es-text"><span class="lang-tag lang-es">ES</span>"Tiene <strong>12 meses</strong> —de <strong>Chaitra</strong> a <strong>Phalguna</strong> (13 con <em>Adhik Maas</em>). Cada mes lleva el nombre de la <strong>constelación (Nakshatra)</strong> donde aparece la <strong>Luna llena</strong>, y se organizan en <strong>6 estaciones (Ritu)</strong>."</div>
+        <div class="en-text"><span class="lang-tag lang-en">EN</span>"It has <strong>12 months</strong>—from <strong>Chaitra</strong> to <strong>Phalguna</strong> (13 with <em>Adhik Maas</em>). Each month is named after the <strong>constellation (Nakshatra)</strong> of the <strong>Full Moon</strong>, grouped into <strong>6 seasons (Ritu)</strong>."</div>
+      </div>
+      <div class="turn khajan">
+        <div class="turn-meta">4 · Propósito y trasfondo religioso (Purpose &amp; Vedic roots)</div>
+        <div class="es-text"><span class="lang-tag lang-es">ES</span>"Viene de la <strong>astronomía védica</strong> y el <strong>Sanatana Dharma</strong> (también usado en tradiciones hindúes, jainistas, budistas y sij). Su propósito es conectar la vida con la naturaleza, los momentos propicios (<em>Muhurat</em>) y festivales como <strong>Diwali</strong> y <strong>Holi</strong> —por eso cambian de fecha cada año. Hoy en Bharat usamos ambos: en 2026 es el año <strong>1948 Saka</strong> y <strong>2083 Vikram Samvat</strong>."</div>
+        <div class="en-text"><span class="lang-tag lang-en">EN</span>"It comes from <strong>Vedic astronomy</strong> and <strong>Sanatana Dharma</strong> (also guiding Hindu, Jain, Buddhist, and Sikh traditions). Its purpose is connecting life with nature, auspicious timings (<em>Muhurat</em>), and festivals like <strong>Diwali</strong> and <strong>Holi</strong>—which is why their dates shift every year. Today Bharat uses both: in 2026 it's <strong>1948 Saka</strong> and <strong>2083 Vikram Samvat</strong>."</div>
+      </div>
+    </div>
+
+    <!-- BLOQUE 3 -->
+    <div class="section-card">
+      <div class="section-header">
+        <h3>04 · Cierre y Despedida (Closing &amp; CTA)</h3>
+        <span class="time">2:45 – 3:15</span>
+      </div>
+      <div class="turn jorge">
+        <div class="turn-meta">Maestro Jorge · Reflexión</div>
+        <div class="es-text"><span class="lang-tag lang-es">ES</span>"¡Qué fascinante ver cómo el calendario gregoriano y el calendario de Bharat unen la ciencia, la historia y la cultura!"</div>
+        <div class="en-text"><span class="lang-tag lang-en">EN</span>"How fascinating to see how the Gregorian calendar and the Bharat calendar unite science, history, and culture!"</div>
+      </div>
+      <div class="turn khajan">
+        <div class="turn-meta">Khajan · Llamado a la acción (CTA)</div>
+        <div class="es-text"><span class="lang-tag lang-es">ES</span>"¡Gracias por ver! Suscríbanse a Buena Onda y cuéntennos en los comentarios: ¿cuándo celebran ustedes el Año Nuevo: el 1 de enero, en Chaitra o en ambos?"</div>
+        <div class="en-text"><span class="lang-tag lang-en">EN</span>"Thanks for watching! Subscribe to Buena Onda and tell us in the comments: when do you celebrate New Year—January 1, Chaitra, or both?"</div>
+      </div>
+    </div>
+
+    <div class="tip">
+      <strong>Nota de grabación / Recording Tip:</strong> Dejen <strong>1–2 segundos de silencio</strong> entre turnos para cortar 3 YouTube Shorts sin cortes bruscos. Al terminar, guarden el archivo en <code>public/gregorian-vs-indian-calendar/raw.mp4</code>.
+    </div>
+  </div>
+</body>
+</html>

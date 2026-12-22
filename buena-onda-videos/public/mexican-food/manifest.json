@@ -1,0 +1,21 @@
+{
+  "slug": "mexican-food",
+  "title": "La Comida Mexicana",
+  "speakers": {
+    "teacher": "Maestro Jorge Ambriz",
+    "learner": "Khajan Pandey"
+  },
+  "targetDurationSec": 240,
+  "subtitleLanguages": ["es", "en"],
+  "status": "draft",
+  "rawFootageTarget": "public/mexican-food/clean-conversation.mp4",
+  "palette": {
+    "backdrop": "#0D121A",
+    "primaryAccent": "#1F9D8B",
+    "secondaryAccent": "#E07A3D",
+    "goldAccent": "#E6A82E",
+    "secondaryText": "#F6D794"
+  },
+  "thumbnails": [],
+  "references": []
+}
