@@ -1,21 +1,181 @@
-# OS & Editor
-.DS_Store
-.vscode/
-*.swp
+# =============================================================================
+# Buena Onda Platform — .gitignore
+# Allowed: code, text, markdown (.md), scripts, configs, and web images
+#          (.png, .jpg, .jpeg, .webp, .svg, .gif).
+# Ignored: videos, heavy media/archives, packages, build outputs, and caches.
+# =============================================================================
 
-# Dependencies
+# --- Videos (all common formats, case variants) ---
+*.mp4
+*.MP4
+*.mov
+*.MOV
+*.mkv
+*.MKV
+*.avi
+*.AVI
+*.webm
+*.WEBM
+*.m4v
+*.M4V
+*.wmv
+*.WMV
+*.flv
+*.FLV
+*.mpg
+*.mpeg
+*.MPG
+*.MPEG
+*.mts
+*.m2ts
+*.MTS
+*.M2TS
+*.3gp
+*.ogv
+*.vob
+*.prores
+*.braw
+*.r3d
+
+# --- Video / Media Working Folders ---
+raw/
+raw-videos/
+recordings/
+renders/
+exports/
+
+# --- Heavy / Raw Audio ---
+*.wav
+*.WAV
+*.aif
+*.aiff
+*.AIF
+*.AIFF
+*.flac
+*.FLAC
+*.m4a
+*.M4A
+*.aac
+*.AAC
+*.mp3
+*.MP3
+*.ogg
+*.opus
+*.wma
+*.caf
+
+# --- Heavy Creative / Raw Image / Design Source Files ---
+*.psd
+*.psb
+*.ai
+*.aep
+*.prproj
+*.drp
+*.fcpbundle/
+*.raw
+*.RAW
+*.cr2
+*.CR2
+*.nef
+*.NEF
+*.arw
+*.ARW
+*.dng
+*.DNG
+*.tif
+*.tiff
+*.TIF
+*.TIFF
+*.bmp
+
+# --- Archives, Installers & Disk Images ---
+*.zip
+*.ZIP
+*.tar
+*.tar.gz
+*.tgz
+*.gz
+*.bz2
+*.xz
+*.7z
+*.rar
+*.dmg
+*.iso
+*.pkg
+
+# --- ML / Transcription Model Weights & Heavy Binaries ---
+*.bin
+*.pt
+*.pth
+*.onnx
+*.gguf
+*.safetensors
+*.ckpt
+*.model
+*.sqlite
+*.db
+*.dump
+
+# --- Dependencies & Packages (Node / Python) ---
 node_modules/
+.pnp
+.pnp.js
+.yarn/
+.pnpm-store/
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+*.egg-info/
+.eggs/
 
-# Remotion build & rendered exports
+# --- Build Outputs, Bundles & Remotion Exports ---
+dist/
+build/
+out/
 buena-onda-videos/build/
 buena-onda-videos/out/
+.remotion/
+.next/
+.turbo/
+coverage/
+*.bundle.js
+*.bundle.js.map
+*.tsbuildinfo
 
-# Large raw/processed video files (kept locally, not committed to Git)
-*.mp4
-*.mov
-*.mkv
+# --- Secrets & Local Configuration ---
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
 
-# Logs & temporary files
+# --- Caches, Temp Files & Logs ---
+.cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+tmp/
+temp/
+.tmp/
+*.tmp
+*.temp
 *.log
 npm-debug.log*
-.cache/
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# --- OS & Editor Files ---
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
